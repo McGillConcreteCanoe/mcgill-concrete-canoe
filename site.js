@@ -102,7 +102,7 @@ function header() {
 
 function footer() {
     return `
-        <footer class="site-footer">
+        <section class="footer-contact"><div class="container split-layout"><div><h2>Get in Touch ${doodle()}</h2><p>Questions about our team, sponsorship or joining us?</p>${button("Contact Us →", "contact.html#message")}<p class="footer-email">${EMAIL}</p></div>${photo("mcgill-campus.png.png", "Watercolour campus illustration", "campus-art")}</div></section><footer class="site-footer">
             <div class="container">
                 <div class="footer-grid">
                     <div>
@@ -163,85 +163,85 @@ const captains = [
         name: "Thomas Hoffman",
         role: "Team Co-Captain",
         program: "U4 · Mechanical Engineering",
-        image: "Thomas Hoffman Team Captain"
+        image: "Thomas Hoffman Team Captain.png"
     },
     {
         name: "Alina Armbruster",
         role: "Team Co-Captain",
         program: "U4 · Civil Engineering",
-        image: "Alina Armbruster Team Captain"
+        image: "Alina Armbruster Team Captain.png"
     },
     {
         name: "Henry Thompson",
         role: "HDSA Captain",
         program: "U1 · Civil Engineering",
-        image: "Henry Thompson HDSA Captain"
+        image: "Henry Thompson HDSA Captain.png"
     },
     {
         name: "Nathan Molho",
         role: "HDSA Captain",
         program: "U1 · Materials Engineering",
-        image: "Nathan Molho HDSA Captain"
+        image: "Nathan Molho HDSA Captain.png"
     },
     {
         name: "Kate Feghali",
         role: "Mixing Captain",
-        program: "",
-        image: "Kate Feghali Mixing Captain"
+        program: "U1 · Chemical Engineering",
+        image: "Kate Feghali Mixing Captain.png"
     },
     {
         name: "Olivia Zaccagnini",
         role: "Mixing Co-Captain",
-        program: "",
-        image: "Olivia Zaccagnini Mixing co captain"
+        program: "U4 · Civil Engineering",
+        image: "Olivia Zaccagnini Mixing co captain.png"
     },
     {
         name: "McKenzie Sprinkhuysen",
         role: "Construction Captain",
         program: "U2 · Civil Engineering",
-        image: "McKenzie Sprinkhuysen Construction Captain"
+        image: "McKenzie Sprinkhuysen Construction Captain.png"
     },
     {
         name: "Anna Murr",
         role: "Construction Captain",
         program: "U2 · Chemical Engineering",
-        image: "Anna Murr Construction Captain"
+        image: "Anna Murr Construction Captain.png"
     },
     {
         name: "Lucas Korzeniowski",
         role: "Paddling Captain",
         program: "U1 · Materials Engineering",
-        image: "Lucas Korzeniowski Paddling Captain"
+        image: "Lucas Korzeniowski Paddling Captain.png"
     },
     {
         name: "Jade Volluet",
         role: "Paddling Captain",
         program: "U2 · Materials Engineering",
-        image: "Jade Volluet Paddling Captain"
+        image: "Jade Volluet Paddling Captain.png"
     },
     {
         name: "Xin-En Tan",
         role: "Business Captain",
         program: "U1 · Chemical Engineering",
-        image: "Xin-En Tan Business Captain"
+        image: "Xin-En Tan Business Captain.png"
     },
     {
         name: "Amber Nguyen",
         role: "Project Management Captain",
         program: "U2 · Chemical Engineering",
-        image: "Amber Ngyuen Project management captain"
+        image: "amber-nguyen.png"
     },
     {
         name: "Argho Chowdhury",
         role: "Communications Captain",
         program: "U1 · Chemical Engineering",
-        image: "Argho Chowdhury Communications Captain"
+        image: "Argho Chowdhury Communications Captain.png"
     },
     {
         name: "Angelin Hou",
         role: "Aesthetics Captain",
         program: "U3 · Architecture",
-        image: "Angelin Hou Aesthetic Captain"
+        image: "Angelin Hou Aesthetic Captain.png"
     }
 ];
 
@@ -307,7 +307,7 @@ const subteams = [
         short: "Engineering the shape and structure of our canoe.",
         description: "The HDSA subteam works on hull geometry, structural analysis, stability and engineering design to develop an efficient, lightweight and durable canoe.",
         captains: "Henry Thompson and Nathan Molho",
-        image: "HDSA Captains"
+        image: "HDSA Captains.png"
     },
     {
         id: "mixing",
@@ -316,7 +316,7 @@ const subteams = [
         short: "Developing concrete that is lightweight and strong.",
         description: "The Mixing subteam develops and tests concrete formulations, investigating material properties, density, strength and durability to create a suitable competition mix.",
         captains: "Kate Feghali and Olivia Zaccagnini",
-        image: "Mixing Captains"
+        image: "Mixing Captains.png"
     },
     {
         id: "construction",
@@ -325,7 +325,7 @@ const subteams = [
         short: "Turning engineering designs into a real canoe.",
         description: "The Construction subteam brings the canoe to life through mould preparation, casting, reinforcement, finishing and hands-on manufacturing.",
         captains: "McKenzie Sprinkhuysen and Anna Murr",
-        image: "Construction Captains"
+        image: "Construction Captains.png"
     },
     {
         id: "paddling",
@@ -334,7 +334,7 @@ const subteams = [
         short: "Taking our engineering from land to water.",
         description: "The Paddling subteam trains on the water, develops paddling techniques and prepares the team for competition races.",
         captains: "Lucas Korzeniowski and Jade Volluet",
-        image: "Paddling Captains"
+        image: "Paddling Captains.png"
     },
     {
         id: "aesthetics",
@@ -343,7 +343,7 @@ const subteams = [
         short: "Giving our canoe its own personality.",
         description: "The Aesthetics subteam develops the canoe's visual identity, artistic theme, decorative details and overall presentation.",
         captains: "Angelin Hou",
-        image: "Angelin Hou Aesthetic Captain"
+        image: "Angelin Hou Aesthetic Captain.png"
     },
     {
         id: "communications",
@@ -352,7 +352,7 @@ const subteams = [
         short: "Sharing our story beyond the workshop.",
         description: "The Communications subteam manages branding, photography, social media, newsletters, outreach and the team's public presence.",
         captains: "Argho Chowdhury",
-        image: "Argho Chowdhury Communications Captain"
+        image: "Argho Chowdhury Communications Captain.png"
     },
     {
         id: "business",
@@ -361,7 +361,7 @@ const subteams = [
         short: "Building partnerships that keep us afloat.",
         description: "The Business subteam supports sponsorship, financial planning, fundraising and relationships with industry partners.",
         captains: "Xin-En Tan",
-        image: "Xin-En Tan Business Captain"
+        image: "Xin-En Tan Business Captain.png"
     },
     {
         id: "project-management",
@@ -370,14 +370,14 @@ const subteams = [
         short: "Keeping the entire team moving forward.",
         description: "The Project Management subteam coordinates schedules, resources, milestones and communication between the different subteams.",
         captains: "Amber Nguyen",
-        image: "Amber Ngyuen Project management captain"
+        image: "amber-nguyen.png"
     }
 ];
 
 function subteamIcon(team) {
     if (team.icon === "concrete") {
         return photo(
-            "build-icon.png.png",
+            "build-clean.png",
             "Concrete mixing bucket and trowel"
         );
     }
@@ -474,7 +474,7 @@ function aboutSection() {
         <section class="section">
             <div class="container about-layout">
                 ${photo(
-                    "captains group photo on stairs.png",
+                    "captains-wide.png",
                     "McGill Concrete Canoe captains",
                     "organic-photo"
                 )}
@@ -497,11 +497,7 @@ function aboutSection() {
                     ${button("Learn More →", "about.html", true)}
                 </div>
 
-                ${photo(
-                    "mcgill-campus.png.png",
-                    "Watercolour illustration of McGill University",
-                    "campus-art"
-                )}
+
             </div>
         </section>
     `;
@@ -516,7 +512,7 @@ function processSection(home = true) {
         },
         {
             title: "Build",
-            image: "build-icon.png.png",
+            image: "build-clean.png",
             text: "Developing concrete mixes, constructing the mould, casting and finishing our competition canoe."
         },
         {
@@ -579,7 +575,7 @@ function competitionSection() {
                     ${photo("sunset.png", "Paddling at sunset")}
                     ${photo("paddlingday.png", "Paddling practice")}
                     ${photo("26.png", "Canoe team activities")}
-                    ${photo("captains launching boat", "Launching the canoe")}
+                    ${photo("captains launching boat.png", "Launching the canoe")}
                 </div>
 
                 ${button(
@@ -620,7 +616,7 @@ function homePage() {
             </div>
 
             ${photo(
-                "hero-waves.png.png",
+                "hero-wave-overlay.png",
                 "",
                 "hero-waves"
             )}
@@ -653,7 +649,7 @@ function aboutPage() {
         <section class="section">
             <div class="container split-layout">
                 ${photo(
-                    "captains group photo on stairs.png",
+                    "captains-wide.png",
                     "McGill Concrete Canoe captains",
                     "organic-photo"
                 )}
@@ -757,7 +753,7 @@ function teamPage() {
         <section class="section">
             <div class="container">
                 ${photo(
-                    "captains group photo on stairs.png",
+                    "captains-wide.png",
                     "McGill Concrete Canoe leadership team",
                     "team-group"
                 )}
@@ -901,7 +897,7 @@ function sponsorsPage() {
                 </div>
 
                 ${photo(
-                    "captains group photo on stairs.png",
+                    "captains-wide.png",
                     "McGill Concrete Canoe team",
                     "organic-photo"
                 )}
@@ -1120,6 +1116,7 @@ function contactPage() {
 
                     <h2>Send Us a Message</h2>
 
+                    <input type="hidden" name="_next" value="https://mcgillconcretecanoe.github.io/mcgill-concrete-canoe/thanks.html">
                     <input type="hidden"
                         name="_template"
                         value="table">
@@ -1159,9 +1156,8 @@ function contactPage() {
                         placeholder="Write your message here..."
                         required></textarea>
 
-                    <button class="btn" type="submit">
-                        Send Message →
-                    </button>
+                    <button class="btn" type="submit">Send Message →</button>
+                    <p class="form-note">If the form is unavailable, <a href="mailto:${EMAIL}">email us directly</a>.</p>
                 </form>
             </div>
         </section>
@@ -1229,7 +1225,7 @@ function joinPage() {
                 </div>
 
                 ${photo(
-                    "captains group photo on stairs.png",
+                    "captains-wide.png",
                     "McGill Concrete Canoe team",
                     "organic-photo"
                 )}
@@ -1261,7 +1257,7 @@ const pages = {
     "join.html": joinPage
 };
 
-const renderPage = pages[currentPage] || homePage;
+const renderPage = currentPage === "thanks.html" ? () => pageHero("Thank You!", "Your message has been submitted. We look forward to hearing from you.") + `<section class="section center">${button("Return Home →", "index.html")}</section>` : (pages[currentPage] || homePage);
 
 document.getElementById("app").innerHTML =
     header() +
