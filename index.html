@@ -1,15 +1,29 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
   <title>McGill Concrete Canoe</title>
 
-  <link rel="stylesheet" href="styles.css">
+  <link rel="icon"
+        href="assets/images/mcgill_concrete_canoe_logo.jpg">
 
-  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Permanent+Marker&display=swap"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 
 <body>
@@ -17,9 +31,10 @@
   <!-- NAVIGATION -->
 
   <header class="nav-bar">
+
     <div class="container nav-container">
 
-      <a href="index.html" class="logo-link">
+      <a href="#home">
         <img
           src="assets/images/mcgill_concrete_canoe_logo.jpg"
           alt="McGill Concrete Canoe Logo"
@@ -27,290 +42,432 @@
       </a>
 
       <nav class="nav-links">
-        <a href="index.html" class="nav-link active">Home</a>
-        <a href="about.html" class="nav-link">About Us</a>
-        <a href="team.html" class="nav-link">Our Team</a>
-        <a href="canoe.html" class="nav-link">The Canoe</a>
-        <a href="competition.html" class="nav-link">Competition & Portfolio</a>
-        <a href="sponsors.html" class="nav-link">Sponsors</a>
-        <a href="contact.html" class="nav-link">Contact Us</a>
-        <a href="join.html" class="nav-link join-btn">Join Us</a>
+
+        <a href="#home" class="nav-link active">
+          Home
+        </a>
+
+        <a href="#about" class="nav-link">
+          About Us
+        </a>
+
+        <a href="#team" class="nav-link">
+          Our Team
+        </a>
+
+        <a href="#canoe" class="nav-link">
+          The Canoe
+        </a>
+
+        <a href="#competition" class="nav-link">
+          Competition + Portfolio
+        </a>
+
+        <a href="#sponsors" class="nav-link">
+          Sponsors
+        </a>
+
+        <a href="#contact" class="nav-link">
+          Contact Us
+        </a>
+
+        <a href="#join" class="nav-link join-btn">
+          Join Us
+        </a>
+
       </nav>
 
     </div>
+
   </header>
 
 
-  <!-- HERO SECTION -->
+  <main>
 
-  <section class="hero-section">
+    <!-- HERO SECTION -->
 
-    <div class="hero-text container">
+    <section class="hero-section" id="home">
 
-      <span class="eyebrow">
-        MCGILL UNIVERSITY · ENGINEERING DESIGN TEAM
-      </span>
+      <div class="container hero-text">
 
-      <h1 class="handwritten-heading">
-        McGill Concrete Canoe
-      </h1>
+        <span class="eyebrow">
+          MCGILL UNIVERSITY · ENGINEERING DESIGN TEAM
+        </span>
 
-      <p class="hero-subtitle">
-        Engineering innovation on the water.
-      </p>
+        <h1 class="handwritten-heading">
+          McGill Concrete Canoe
+        </h1>
 
-      <div class="hero-buttons">
-        <a href="join.html" class="btn coral-btn">
+        <p class="hero-subtitle">
+          Engineering innovation on the water.
+        </p>
+
+        <div class="hero-buttons">
+
+          <a href="#join" class="btn coral-btn">
+            Join Our Team
+          </a>
+
+          <a href="#canoe" class="btn outline-btn">
+            Discover Our Canoe
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="wave-decoration"></div>
+
+    </section>
+
+
+    <!-- ABOUT US -->
+
+    <section class="container intro-section" id="about">
+
+      <div class="intro-content">
+
+        <span class="eyebrow">
+          WHO WE ARE
+        </span>
+
+        <h2 class="handwritten-heading navy-heading">
+          Yes, concrete can float.
+        </h2>
+
+        <p>
+          We are McGill Concrete Canoe, a student-led
+          engineering design team that brings together
+          creativity, innovation and hands-on engineering.
+        </p>
+
+        <p>
+          Every year, our team works together to design,
+          manufacture and race a fully functional canoe
+          made out of concrete.
+        </p>
+
+        <p>
+          From developing lightweight concrete mixtures
+          to designing the hull and competing on the water,
+          we challenge conventional engineering ideas
+          and turn them into reality.
+        </p>
+
+        <a href="#team" class="text-link">
+          Meet our team &rarr;
+        </a>
+
+      </div>
+
+      <div class="intro-image">
+
+        <img
+          src="assets/images/1.png"
+          alt="McGill Concrete Canoe team"
+          loading="lazy">
+
+      </div>
+
+    </section>
+
+
+    <!-- WHAT WE DO -->
+
+    <section class="what-we-do" id="canoe">
+
+      <div class="container">
+
+        <span class="eyebrow">
+          FROM CONCEPT TO COMPETITION
+        </span>
+
+        <h2 class="handwritten-heading navy-heading">
+          What We Do
+        </h2>
+
+        <p class="section-description">
+          Combining engineering principles, creativity
+          and teamwork to build something extraordinary.
+        </p>
+
+        <div class="engineering-grid">
+
+          <article class="engineering-card">
+
+            <span class="card-number">01</span>
+
+            <h3>Design</h3>
+
+            <p>
+              We develop and optimize our canoe's hull
+              geometry, considering stability, buoyancy,
+              structural performance and hydrodynamics.
+            </p>
+
+          </article>
+
+          <article class="engineering-card">
+
+            <span class="card-number">02</span>
+
+            <h3>Concrete</h3>
+
+            <p>
+              We experiment with materials and concrete
+              mixtures to achieve a balance between
+              lightweight construction, strength
+              and durability.
+            </p>
+
+          </article>
+
+          <article class="engineering-card">
+
+            <span class="card-number">03</span>
+
+            <h3>Construction</h3>
+
+            <p>
+              We bring our designs to life through
+              mould fabrication, reinforcement,
+              concrete placement, curing and finishing.
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- OUR TEAM -->
+
+    <section class="team-preview" id="team">
+
+      <div class="container">
+
+        <span class="eyebrow">
+          THE PEOPLE BEHIND THE CANOE
+        </span>
+
+        <h2 class="handwritten-heading navy-heading">
+          Built Together.
+        </h2>
+
+        <p class="section-description">
+          We are a community of students passionate about
+          engineering, collaboration and learning beyond
+          the classroom.
+        </p>
+
+        <div class="team-preview-grid">
+
+          <img
+            src="assets/images/15.png"
+            alt="Concrete Canoe team activities"
+            loading="lazy">
+
+          <img
+            src="assets/images/18.png"
+            alt="Concrete Canoe project activities"
+            loading="lazy">
+
+          <img
+            src="assets/images/2.png"
+            alt="Concrete Canoe team members"
+            loading="lazy">
+
+          <img
+            src="assets/images/5.png"
+            alt="McGill Concrete Canoe activities"
+            loading="lazy">
+
+        </div>
+
+        <a href="#join" class="btn outline-btn">
+          Become Part of Our Team
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- COMPETITION AND PORTFOLIO -->
+
+    <section class="competition-section" id="competition">
+
+      <div class="container competition-text">
+
+        <span class="eyebrow">
+          ENGINEERING BEYOND THE CLASSROOM
+        </span>
+
+        <h2 class="handwritten-heading coral-heading">
+          More Than a Canoe.
+        </h2>
+
+        <p>
+          Our work culminates in concrete canoe
+          competitions, where engineering design,
+          technical knowledge, craftsmanship and
+          paddling come together.
+        </p>
+
+        <p>
+          Through technical presentations, design reports
+          and races, we showcase the dedication and
+          innovation behind our canoe.
+        </p>
+
+        <a href="#canoe" class="btn coral-btn">
+          Explore Our Project
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- SPONSORS -->
+
+    <section class="sponsors" id="sponsors">
+
+      <div class="container">
+
+        <span class="eyebrow">
+          MAKING IT POSSIBLE
+        </span>
+
+        <h2 class="handwritten-heading navy-heading">
+          Our Sponsors
+        </h2>
+
+        <p class="section-description">
+          Our project is made possible through the
+          generosity and support of our sponsors
+          and partners.
+        </p>
+
+        <p class="section-description">
+          Help us empower the next generation of
+          engineers through hands-on learning,
+          innovation and competition.
+        </p>
+
+        <a href="#contact" class="btn outline-btn">
+          Become a Sponsor
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- RECRUITMENT -->
+
+    <section class="recruitment" id="join">
+
+      <div class="container">
+
+        <span class="eyebrow">
+          YOUR NEXT ADVENTURE STARTS HERE
+        </span>
+
+        <h2 class="handwritten-heading navy-heading">
+          Make Waves With Us.
+        </h2>
+
+        <p>
+          Whether you're passionate about engineering,
+          design, construction, communications or simply
+          looking to try something new, there's a place
+          for you on our team.
+        </p>
+
+        <p>
+          No previous concrete canoe experience required.
+        </p>
+
+        <a href="#contact" class="btn coral-btn">
           Join Our Team
         </a>
 
-        <a href="canoe.html" class="btn outline-btn">
-          Discover Our Canoe
-        </a>
       </div>
 
-    </div>
+    </section>
 
-    <div class="wave-decoration"></div>
-
-  </section>
-
-
-  <!-- INTRODUCTION -->
-
-  <section class="intro-section container">
-
-    <div class="intro-content">
-
-      <span class="eyebrow">WHO WE ARE</span>
-
-      <h2 class="handwritten-heading navy-heading">
-        Yes, concrete can float.
-      </h2>
-
-      <p>
-        We are McGill Concrete Canoe, a student-led engineering
-        design team bringing together creativity, innovation
-        and hands-on experience.
-      </p>
-
-      <p>
-        Every year, we work together to design, manufacture
-        and race a canoe made entirely from a specially
-        engineered concrete mix.
-      </p>
-
-      <a href="about.html" class="text-link">
-        Get to know us →
-      </a>
-
-    </div>
-
-    <div class="intro-image">
-      <img
-        src="assets/images/1.png"
-        alt="McGill Concrete Canoe Team">
-    </div>
-
-  </section>
-
-
-  <!-- WHAT WE DO -->
-
-  <section class="what-we-do">
-
-    <div class="container">
-
-      <span class="eyebrow">FROM CONCEPT TO COMPETITION</span>
-
-      <h2 class="handwritten-heading coral-heading">
-        What We Do
-      </h2>
-
-      <p class="section-description">
-        Turning an unconventional idea into a floating reality.
-      </p>
-
-      <div class="engineering-grid">
-
-        <article class="engineering-card">
-          <span class="card-number">01</span>
-          <h3>Design</h3>
-          <p>
-            Develop innovative hull geometries and optimize
-            our canoe for strength, stability and performance.
-          </p>
-        </article>
-
-        <article class="engineering-card">
-          <span class="card-number">02</span>
-          <h3>Build</h3>
-          <p>
-            Experiment with lightweight concrete mixes
-            and bring our designs to life through manufacturing.
-          </p>
-        </article>
-
-        <article class="engineering-card">
-          <span class="card-number">03</span>
-          <h3>Test & Race</h3>
-          <p>
-            Test our materials, refine our canoe and put
-            our engineering skills to the test on the water.
-          </p>
-        </article>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- TEAM SECTION -->
-
-  <section class="team-preview container">
-
-    <span class="eyebrow">THE PEOPLE BEHIND THE CANOE</span>
-
-    <h2 class="handwritten-heading navy-heading">
-      Meet Our Team
-    </h2>
-
-    <p class="section-description">
-      Different backgrounds. Shared curiosity.
-      One concrete canoe.
-    </p>
-
-    <div class="team-preview-grid">
-
-      <img src="assets/images/15.png"
-           alt="Concrete Canoe team members"
-           loading="lazy">
-
-      <img src="assets/images/18.png"
-           alt="Concrete Canoe team members"
-           loading="lazy">
-
-      <img src="assets/images/2.png"
-           alt="Concrete Canoe team members"
-           loading="lazy">
-
-      <img src="assets/images/5.png"
-           alt="Concrete Canoe team members"
-           loading="lazy">
-
-    </div>
-
-    <a href="team.html" class="btn coral-btn">
-      Meet the Full Team
-    </a>
-
-  </section>
-
-
-  <!-- COMPETITION -->
-
-  <section class="competition-section">
-
-    <div class="container competition-text">
-
-      <span class="eyebrow">PUTTING ENGINEERING INTO ACTION</span>
-
-      <h2 class="handwritten-heading">
-        Beyond the Classroom
-      </h2>
-
-      <p>
-        We bring our engineering knowledge to life through
-        concrete canoe competitions, where student teams
-        showcase their technical designs, construction
-        techniques and racing abilities.
-      </p>
-
-      <a href="competition.html" class="btn coral-btn">
-        Explore Our Portfolio
-      </a>
-
-    </div>
-
-  </section>
-
-
-  <!-- SPONSORS -->
-
-  <section class="sponsors container">
-
-    <span class="eyebrow">BUILDING TOGETHER</span>
-
-    <h2 class="handwritten-heading coral-heading">
-      Our Sponsors
-    </h2>
-
-    <p class="section-description">
-      Our work is made possible through the generous
-      support of our partners and sponsors.
-    </p>
-
-    <a href="sponsors.html" class="btn outline-btn">
-      Discover Our Partners
-    </a>
-
-  </section>
-
-
-  <!-- RECRUITMENT -->
-
-  <section class="recruitment">
-
-    <div class="container">
-
-      <h2 class="handwritten-heading navy-heading">
-        Ready to Make Waves?
-      </h2>
-
-      <p>
-        Whether you are passionate about engineering,
-        design, sustainability or simply trying something
-        new, there is a place for you on our team.
-      </p>
-
-      <a href="join.html" class="btn coral-btn">
-        Join McGill Concrete Canoe
-      </a>
-
-    </div>
-
-  </section>
+  </main>
 
 
   <!-- FOOTER -->
 
-  <footer class="footer">
+  <footer class="footer" id="contact">
 
     <div class="container footer-content">
 
-      <img
-        src="assets/images/mcgill_concrete_canoe_logo.jpg"
-        alt="McGill Concrete Canoe Logo"
-        class="footer-logo">
+      <div>
+
+        <img
+          src="assets/images/mcgill_concrete_canoe_logo.jpg"
+          alt="McGill Concrete Canoe Logo"
+          class="footer-logo">
+
+      </div>
 
       <div>
+
         <h3>McGill Concrete Canoe</h3>
-        <p>McGill University · Montréal, Québec</p>
-        <p>© 2026 McGill Concrete Canoe Team</p>
+
+        <p>McGill University</p>
+
+        <p>Montreal, Quebec, Canada</p>
+
+        <p>Student Engineering Design Team</p>
+
       </div>
 
       <div class="footer-links">
-        <a href="about.html">About Us</a>
-        <a href="sponsors.html">Sponsors</a>
-        <a href="contact.html">Contact Us</a>
-        <a href="join.html">Join Us</a>
+
+        <a href="#about">About Us</a>
+
+        <a href="#team">Our Team</a>
+
+        <a href="#sponsors">Sponsorship</a>
+
+        <a href="#join">Join Us</a>
+
       </div>
+
+      <div>
+
+        <h3>Contact Us</h3>
+
+        <p>
+          Recruitment and sponsorship inquiries
+        </p>
+
+        <!-- Add official email and social media links here -->
+
+      </div>
+
+    </div>
+
+    <div class="container"
+         style="text-align: center; margin-top: 35px;">
+
+      <p>
+        &copy; 2026 McGill Concrete Canoe.
+        All rights reserved.
+      </p>
 
     </div>
 
   </footer>
 
 </body>
+
 </html>
