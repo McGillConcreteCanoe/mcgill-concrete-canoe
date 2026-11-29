@@ -4,30 +4,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>McGill Concrete Canoe | Against the Current</title>
+  <title>McGill Concrete Canoe</title>
+  <meta name="description" content="McGill University's Concrete Canoe engineering design team.">
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="canoe-site">
+<body>
 
 <header class="site-header">
-  <nav class="site-nav">
-    <a href="index.html">
-      <img class="site-logo" src="assets/images/mcgill_concrete_canoe_logo.jpg" alt="McGill Concrete Canoe">
+  <nav class="navigation">
+    <a class="brand" href="index.html">
+      <img src="assets/images/mcgill_concrete_canoe_logo.jpg" alt="McGill Concrete Canoe logo">
+      <span>McGill Concrete Canoe</span>
     </a>
 
-    <div class="site-links">
-      <a href="index.html" class="active">Home</a>
-      <a href="about.html">About Us</a>
-      <a href="team.html">Our Team</a>
-      <a href="canoe.html">The Canoe</a>
-      <a href="competition.html">Competition & Portfolio</a>
-      <a href="sponsors.html">Sponsors</a>
-      <a href="newsletter.html">Newsletter</a>
-      <a href="contact.html">Contact Us</a>
-      <a href="join.html" class="canoe-button">Join Us ♡</a>
-    </div>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+    <ul class="nav-links">
+      <li><a class="active" href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="team.html">Our Team</a></li>
+      <li><a href="canoe.html">The Canoe</a></li>
+      <li><a href="competition.html">Competition &amp; Portfolio</a></li>
+      <li><a href="sponsors.html">Sponsors</a></li>
+      <li><a href="newsletter.html">Newsletter</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a class="btn btn-coral" href="join.html">Join Us ♡</a></li>
+    </ul>
   </nav>
 </header>
 
@@ -35,102 +39,96 @@
 
 <!-- HERO -->
 
-<section class="new-hero">
+<section class="hero">
+  <img class="hero-photo"
+       src="assets/images/last%20year%20comp%20race.png"
+       alt="Concrete canoe competition on the water">
 
-  <div class="hero-inner">
+  <div class="hero-paper"></div>
 
-    <div class="hero-copy">
-      <p class="small-label">MCGILL UNIVERSITY · ENGINEERING DESIGN TEAM</p>
+  <div class="hero-content">
+    <p class="eyebrow">McGill University · Engineering Design Team</p>
 
-      <h1>McGill<br>Concrete Canoe</h1>
+    <h1>McGill<br>Concrete Canoe</h1>
 
-      <h2 class="hero-tagline">Against the Current.<br>Beyond the Ordinary.</h2>
+    <svg class="hero-accent" viewBox="0 0 100 80" aria-hidden="true">
+      <path d="M12 55 Q24 27 34 9 M28 61 Q54 31 72 23 M39 70 Q67 59 91 57"
+            fill="none" stroke="currentColor" stroke-width="8"
+            stroke-linecap="round"/>
+    </svg>
 
-      <p>We are a student design team at McGill University designing, building and racing canoes made of concrete.</p>
+    <p class="hero-description">
+      Designing, building and racing canoes made of concrete.
+    </p>
 
-      <div class="button-group">
-        <a href="team.html" class="canoe-button">Meet the Team ♡</a>
-        <a href="canoe.html" class="canoe-button outline">Explore Our Canoe →</a>
-      </div>
-    </div>
-
-    <div class="hero-visual">
-      <img class="hero-race" src="assets/images/last year comp race.png" alt="Concrete canoe competition">
-      <span class="sun-doodle">✳</span>
-    </div>
-
+    <a class="btn btn-coral" href="team.html">Meet the Team →</a>
   </div>
 
-  <img class="hero-water" src="assets/images/hero-waves.png.png" alt="">
+  <div class="hero-wave" aria-hidden="true"></div>
 
+  <svg class="hero-bottom" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 55 Q180 110 360 50 T720 55 T1080 50 T1440 35 V100 H0Z" fill="#f7f2e8"/>
+  </svg>
 </section>
-
 
 <!-- ABOUT US -->
 
-<section class="canoe-section">
+<section class="about-section section">
+  <div class="about-grid">
 
-  <div class="about-layout">
-
-    <div class="about-picture">
-      <img src="assets/images/meet the captains.png" alt="McGill Concrete Canoe captains">
+    <div class="about-photo-wrap">
+      <img class="organic-photo"
+           src="assets/images/meet%20the%20captains.png"
+           alt="McGill Concrete Canoe captains standing together at McGill">
     </div>
 
     <div class="about-copy">
-
-      <h2 class="section-heading">About Us</h2>
+      <h2 class="section-title">About Us</h2>
 
       <p>McGill Concrete Canoe is a multidisciplinary student design team that takes on the challenge of designing, building and racing a canoe made entirely of concrete.</p>
 
       <p>Through creativity, teamwork and hands-on engineering, we challenge conventional ideas about what concrete can do.</p>
 
-      <a href="about.html" class="canoe-button outline">Learn More →</a>
-
+      <a class="btn btn-outline" href="about.html">Learn More →</a>
     </div>
 
-    <div class="campus-art">
-      <img src="assets/images/mcgill-campus.png.png" alt="Watercolor illustration of McGill University">
+    <div class="campus-wrap">
+      <img class="campus-art"
+           src="assets/images/mcgill-campus.png.png"
+           alt="Watercolor illustration of McGill University">
     </div>
 
   </div>
-
 </section>
-
 
 <!-- OUR PROCESS -->
 
-<section class="canoe-section new-process">
-
-  <div class="process-layout">
+<section class="process-section section">
+  <div class="container process-layout">
 
     <div>
+      <h2 class="section-title">Our Process</h2>
 
-      <h2 class="section-heading">Our Process</h2>
-
-      <div class="process-steps">
+      <div class="process-grid">
 
         <article class="process-step">
-          <div class="process-icon blue-blob">
+          <div class="icon-blob blue">
             <img src="assets/images/design-icon.png.png" alt="">
           </div>
           <h3>Design</h3>
           <p>Developing an efficient, lightweight and durable concrete canoe through engineering and innovation.</p>
         </article>
 
-        <span class="process-arrow">↝</span>
-
         <article class="process-step">
-          <div class="process-icon yellow-blob">
+          <div class="icon-blob yellow">
             <img src="assets/images/build-icon.png.png" alt="">
           </div>
           <h3>Build</h3>
-          <p>Developing concrete mixes, constructing the mould, casting and finishing our competition canoe.</p>
+          <p>Developing concrete mixes, constructing the mould, casting and finishing our canoe.</p>
         </article>
 
-        <span class="process-arrow">↝</span>
-
         <article class="process-step">
-          <div class="process-icon coral-blob">
+          <div class="icon-blob pink">
             <img src="assets/images/test-icon.png.png" alt="">
           </div>
           <h3>Test</h3>
@@ -139,144 +137,189 @@
 
       </div>
 
+      <a class="btn btn-outline" href="canoe.html">Explore Our Canoe →</a>
     </div>
 
-    <div class="process-picture">
-      <img src="assets/images/Copy of MEET THE CAPTAINS (4).png" alt="McGill decorated concrete canoe">
+    <div class="process-photo">
+      <img src="assets/images/Copy%20of%20MEET%20THE%20CAPTAINS%20(4).png"
+           alt="McGill's concrete canoe on display at competition">
     </div>
 
   </div>
-
 </section>
-
 
 <!-- SUBTEAMS -->
 
-<section class="canoe-section subteam-section">
+<section class="subteams-section section">
+  <div class="container">
+    <div class="section-heading">
+      <h2 class="section-title">Find Your Place</h2>
+      <p>Eight subteams. Different talents. One concrete canoe.</p>
+    </div>
 
-  <div class="center-heading">
-    <p class="small-label">SOMETHING FOR EVERYONE</p>
-    <h2 class="section-heading">Find Your Place</h2>
-    <p>Eight subteams. Different talents. One concrete canoe.</p>
+    <div class="subteam-grid">
+
+      <a class="subteam-card blue" href="team.html#hdsa">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M10 8V54H56Z M20 28V44H36Z"/>
+          <path d="M10 20H16 M10 30H16 M10 40H16"/>
+        </svg>
+        <h3>HDSA</h3>
+        <p>Engineering the shape and structure of our canoe.</p>
+        <span>Learn More →</span>
+      </a>
+
+      <a class="subteam-card yellow" href="team.html#mixing">
+        <img class="subteam-icon" src="assets/images/build-icon.png.png" alt="">
+        <h3>Mixing</h3>
+        <p>Developing concrete that is lightweight and strong.</p>
+        <span>Learn More →</span>
+      </a>
+
+      <a class="subteam-card pink" href="team.html#construction">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M14 52L42 24 M31 13L42 6L57 21L47 31Z M10 48L16 54"/>
+        </svg>
+        <h3>Construction</h3>
+        <p>Turning engineering designs into a real canoe.</p>
+        <span>Learn More →</span>
+      </a>
+
+      <a class="subteam-card green" href="team.html#paddling">
+        <img class="subteam-icon" src="assets/images/test-icon.png.png" alt="">
+        <h3>Paddling</h3>
+        <p>Taking our engineering from land to water.</p>
+        <span>Learn More →</span>
+      </a>
+
+      <a class="subteam-card pink" href="team.html#aesthetics">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 8C14 8 6 22 9 38S30 60 37 49C40 44 32 39 40 35S58 38 56 25C54 15 44 8 32 8Z"/>
+          <circle cx="21" cy="23" r="3"/>
+          <circle cx="33" cy="17" r="3"/>
+          <circle cx="45" cy="23" r="3"/>
+          <circle cx="18" cy="36" r="3"/>
+        </svg>
+        <h3>Aesthetics</h3>
+        <p>Giving our canoe its own personality.</p>
+        <span>Learn More →</span>
+      </a>
+
+      <a class="subteam-card green" href="team.html#communications">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M8 25H23L48 12V48L23 35H8Z M19 35L24 54H33L28 38 M55 20L61 16 M55 30H62 M55 40L61 44"/>
+        </svg>
+        <h3>Communications</h3>
+        <p>Sharing our story beyond the workshop.</p>
+        <span>Learn More →</span>
+      </a>
+
+      <a class="subteam-card blue" href="team.html#business">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="9" y="20" width="46" height="34" rx="5"/>
+          <path d="M23 20V12H41V20 M9 34H55 M28 31V39H36V31"/>
+        </svg>
+        <h3>Business</h3>
+        <p>Building partnerships that keep us afloat.</p>
+        <span>Learn More →</span>
+      </a>
+
+      <a class="subteam-card yellow" href="team.html#project-management">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="13" y="12" width="38" height="44" rx="4"/>
+          <rect x="24" y="7" width="16" height="10" rx="3"/>
+          <path d="M20 29L23 32L28 26 M33 29H44 M20 42L23 45L28 39 M33 42H44"/>
+        </svg>
+        <h3>Project Management</h3>
+        <p>Keeping the entire team moving forward.</p>
+        <span>Learn More →</span>
+      </a>
+
+    </div>
   </div>
-
-  <div class="subteam-grid" id="home-subteams"></div>
-
-  <div class="center-button">
-    <a href="team.html#subteams" class="canoe-button outline">Explore Our Subteams →</a>
-  </div>
-
 </section>
-
 
 <!-- COMPETITION -->
 
-<section class="new-competition">
-
-  <div class="canoe-container">
-
-    <div class="center-heading">
-      <h2 class="section-heading">The Competition</h2>
-
+<section class="competition-section section">
+  <div class="container">
+    <div class="section-heading">
+      <h2 class="section-title">The Competition</h2>
       <p>University teams come together to showcase their engineering, creativity and paddling skills at the Canadian National Concrete Canoe Competition.</p>
     </div>
 
-    <div class="polaroid-grid">
-
-      <img src="assets/images/sunset.png" alt="Canoeing at sunset">
-
-      <img src="assets/images/paddlingday.png" alt="Paddling day">
-
-      <img src="assets/images/26.png" alt="Canoeing on the water">
-
-      <img src="assets/images/captains launching boat" alt="Launching the canoe">
-
+    <div class="competition-gallery">
+      <img src="assets/images/sunset.png" alt="Paddling at sunset" loading="lazy">
+      <img src="assets/images/captains%20launching%20boat" alt="Launching the canoe" loading="lazy">
+      <img src="assets/images/paddlingday.png" alt="Paddling practice" loading="lazy">
+      <img src="assets/images/captains%20standin%20around%20boat" alt="Team with the canoe" loading="lazy">
     </div>
 
-    <div class="center-button">
-      <a href="competition.html" class="canoe-button white-outline">Explore Our Portfolio →</a>
-    </div>
-
+    <a class="btn btn-white" href="competition.html">Explore Our Portfolio →</a>
   </div>
-
 </section>
-
 
 <!-- CAPTAINS -->
 
-<section class="canoe-section">
+<section class="captains-section section">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow captain-eyebrow">The People Behind the Canoe</p>
+      <h2 class="section-title">Meet the Captains</h2>
+      <p>Meet the students bringing our concrete canoe to life.</p>
+    </div>
 
-  <div class="center-heading">
-    <p class="small-label">THE PEOPLE BEHIND THE CANOE</p>
-    <h2 class="section-heading">Meet the Captains</h2>
-    <p>Meet the students bringing our concrete canoe to life.</p>
+    <div class="lead-grid" id="lead-captains"></div>
+    <div class="captain-grid" id="other-captains"></div>
+
+    <div class="center">
+      <a class="btn btn-coral" href="team.html">Meet Our Team →</a>
+    </div>
   </div>
-
-  <div class="captain-grid" id="home-captains"></div>
-
-  <div class="center-button">
-    <a href="team.html" class="canoe-button">Meet Our Team →</a>
-  </div>
-
 </section>
-
 
 <!-- NEWSLETTER -->
 
-<section class="canoe-section newsletter-preview">
-
-  <div class="newsletter-layout">
-
-    <div class="newsletter-art">
-      <span>✉</span>
-      <p>Letters from<br>the Canoe</p>
-    </div>
-
+<section class="newsletter-section section">
+  <div class="container newsletter-layout">
     <div>
-      <p class="small-label">STAY IN THE LOOP</p>
-
-      <h2 class="section-heading">Our Newsletter</h2>
-
-      <p>Follow our journey from the drawing board to the water. Discover project updates, team highlights, competition news and behind-the-scenes moments.</p>
-
-      <p><strong>Our first newsletter is coming soon!</strong></p>
-
-      <a href="newsletter.html" class="canoe-button outline">Explore Our Newsletter →</a>
+      <p class="eyebrow">From the Workshop to the Water</p>
+      <h2 class="section-title">Our Newsletter</h2>
+      <p>Follow our progress, discover what our subteams are working on and stay up to date with McGill Concrete Canoe.</p>
+      <a class="btn btn-outline" href="newsletter.html">Explore Our Newsletter →</a>
     </div>
 
+    <svg class="newsletter-art" viewBox="0 0 200 160" aria-hidden="true">
+      <g fill="#fffaf1" stroke="#173b50" stroke-width="4" stroke-linejoin="round">
+        <rect x="28" y="20" width="140" height="110" rx="8" transform="rotate(-8 100 80)"/>
+        <path d="M28 50L168 50 M45 70H100 M45 85H100 M45 100H100"/>
+        <rect x="112" y="65" width="40" height="40" rx="4" fill="#a9d4df"/>
+        <path d="M12 85L100 137L188 85V150H12Z" fill="#f4c4b2"/>
+        <path d="M12 150L77 105 M188 150L123 105"/>
+      </g>
+    </svg>
   </div>
-
 </section>
-
 
 <!-- GET INVOLVED -->
 
-<section class="new-involved">
-
+<section class="involved-section section">
   <div class="involved-content">
-
-    <h2 class="section-heading">Get Involved!</h2>
-
+    <h2 class="section-title">Get Involved!</h2>
     <p>Interested in engineering, design, creativity or hands-on building? Come be part of our team.</p>
-
-    <a href="join.html" class="canoe-button">Join Our Team ♡</a>
-
+    <a class="btn btn-coral" href="join.html">Join Our Team →</a>
   </div>
-
 </section>
 
 </main>
 
-
 <!-- FOOTER -->
 
-<footer class="new-footer">
-
-  <div class="footer-layout">
+<footer class="site-footer">
+  <div class="container footer-grid">
 
     <div>
       <h3>McGill Concrete Canoe</h3>
-      <p>Designing. Building. Racing.</p>
       <p>Student Engineering Design Team<br>
       McGill University<br>
       Montréal, Québec, Canada</p>
@@ -287,7 +330,7 @@
       <a href="about.html">About Us</a>
       <a href="team.html">Our Team</a>
       <a href="canoe.html">The Canoe</a>
-      <a href="competition.html">Competition & Portfolio</a>
+      <a href="competition.html">Competition</a>
       <a href="newsletter.html">Newsletter</a>
     </div>
 
@@ -300,25 +343,89 @@
 
     <div>
       <h3>Stay Connected</h3>
-
-      <a href="mailto:concrete.canoe@mcgilleus.ca">
-        ✉ concrete.canoe@mcgilleus.ca
-      </a>
-
-      <a href="https://www.instagram.com/mcgillconcretecanoe/" target="_blank" rel="noopener noreferrer">
-        ◎ @mcgillconcretecanoe
-      </a>
+      <a href="mailto:concrete.canoe@mcgilleus.ca">concrete.canoe@mcgilleus.ca</a>
+      <a href="https://www.instagram.com/mcgillconcretecanoe/" target="_blank" rel="noopener">@mcgillconcretecanoe</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=McConnell+Engineering+Building+McGill+University" target="_blank" rel="noopener">McConnell Engineering Building ↗</a>
     </div>
 
   </div>
 
-  <div class="footer-bottom">
+  <div class="container footer-bottom">
     © 2026 McGill Concrete Canoe. All rights reserved.
   </div>
-
 </footer>
 
-<script src="team-data.js"></script>
+<script>
+const menuButton = document.querySelector(".menu-toggle");
+const navLinks = document.querySelector(".nav-links");
+
+menuButton.addEventListener("click", function () {
+  const opened = navLinks.classList.toggle("open");
+  menuButton.setAttribute("aria-expanded", opened);
+});
+
+const captains = [
+  ["Thomas Hoffman", "Team Co-Captain", "Thomas Hoffman Team Captain", "U4 · Mechanical Engineering"],
+  ["Alina Armbruster", "Team Co-Captain", "Alina Armbruster Team Captain", "U4 · Civil Engineering"],
+  ["Henry Thompson", "HDSA Captain", "Henry Thompson HDSA Captain", "U1 · Civil Engineering"],
+  ["Nathan Molho", "HDSA Captain", "Nathan Molho HDSA Captain", "U1 · Materials Engineering"],
+  ["Kate Feghali", "Mixing Captain", "Kate Feghali Mixing Captain", ""],
+  ["Olivia Zaccagnini", "Mixing Co-Captain", "Olivia Zaccagnini Mixing co captain", ""],
+  ["McKenzie Sprinkhuysen", "Construction Captain", "McKenzie Sprinkhuysen Construction Captain", "U2 · Civil Engineering"],
+  ["Anna Murr", "Construction Captain", "Anna Murr Construction Captain", "U2 · Chemical Engineering"],
+  ["Lucas Korzeniowski", "Paddling Captain", "Lucas Korzeniowski Paddling Captain", "U1 · Materials Engineering"],
+  ["Jade Volluet", "Paddling Captain", "Jade Volluet Paddling Captain", "U2 · Materials Engineering"],
+  ["Xin-En Tan", "Business Captain", "Xin-En Tan Business Captain", "U1 · Chemical Engineering"],
+  ["Amber Nguyen", "Project Management Captain", "Amber Nguyen Project management captain", "U2 · Chemical Engineering"],
+  ["Argho Chowdhury", "Communications Captain", "Argho Chowdhury Communications Captain", "U1 · Chemical Engineering"],
+  ["Angelin Hou", "Aesthetics Captain", "Angelin Hou Aesthetic Captain", "U3 · Architecture"]
+];
+
+captains.forEach(function(person, index) {
+  const card = document.createElement("article");
+  card.className = "captain-card";
+
+  const photo = document.createElement("img");
+  photo.alt = person[0];
+  photo.loading = "lazy";
+
+  const filenames = [
+    person[2],
+    person[2] + ".png",
+    person[2] + ".jpg"
+  ];
+
+  if (person[0] === "Amber Nguyen") {
+    filenames.push("12.png");
+  }
+
+  let attempt = 0;
+
+  photo.onerror = function() {
+    attempt++;
+    if (attempt < filenames.length) {
+      photo.src = "assets/images/" + encodeURIComponent(filenames[attempt]);
+    } else {
+      photo.onerror = null;
+      photo.classList.add("missing-photo");
+      photo.removeAttribute("src");
+    }
+  };
+
+  photo.src = "assets/images/" + encodeURIComponent(filenames[0]);
+
+  const info = document.createElement("div");
+  info.className = "captain-info";
+  info.innerHTML = "<h3>" + person[0] + "</h3>" +
+                   "<strong>" + person[1] + "</strong>" +
+                   "<p>" + person[3] + "</p>";
+
+  card.append(photo, info);
+
+  const grid = index < 2 ? "lead-captains" : "other-captains";
+  document.getElementById(grid).appendChild(card);
+});
+</script>
 
 </body>
 </html>
