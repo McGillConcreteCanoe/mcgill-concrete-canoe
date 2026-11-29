@@ -489,6 +489,23 @@ p {
   .sponsors,
   .recruitment {
     padding: 55px 0;
+
+    html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.nav-container {
+  flex-wrap: wrap;
+}
+
+.nav-links {
+  flex-wrap: wrap;
+}
+
+.hero-section .eyebrow {
+  color: #17364D;
+}
   }
 
 }
