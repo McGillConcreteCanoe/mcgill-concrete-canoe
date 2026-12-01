@@ -102,7 +102,13 @@ function header() {
 
 function footer() {
     return `
-        <section class="footer-contact"><div class="container split-layout"><div><h2>Get in Touch ${doodle()}</h2><p>Questions about our team, sponsorship or joining us?</p>${button("Contact Us →", "contact.html#message")}<p class="footer-email">${EMAIL}</p></div>${photo("mcgill-campus.png.png", "Watercolour campus illustration", "campus-art")}</div></section><footer class="site-footer">
+        <section class="footer-contact">
+            <div class="container footer-contact-content">
+                <div><h2>Get in Touch ${doodle()}</h2><p>Questions about our team, sponsorship or joining us?</p>${button("Contact Us →", "contact.html#message")}</div>
+                <div class="footer-contact-details"><a href="contact.html#message">${EMAIL}</a><a href="${INSTAGRAM}" target="_blank" rel="noopener noreferrer">@mcgillconcretecanoe</a><a href="contact.html">McConnell Engineering Building, McGill University</a></div>
+            </div>
+            <div class="footer-landscape" aria-hidden="true">${photo("mcgill-campus.png.png", "", "campus-art")}</div>
+        </section><footer class="site-footer">
             <div class="container">
                 <div class="footer-grid">
                     <div>
