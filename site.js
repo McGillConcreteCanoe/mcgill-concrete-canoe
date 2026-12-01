@@ -1,4 +1,3 @@
-
 const IMAGE_PATH = "assets/images/";
 
 const EMAIL = "concrete.canoe@mcgilleus.ca";
@@ -103,17 +102,57 @@ function header() {
 function footer() {
     return `
         <section class="footer-contact">
+
             <div class="container footer-contact-content">
-                <div><h2>Get in Touch ${doodle()}</h2><p>Questions about our team, sponsorship or joining us?</p>${button("Contact Us →", "contact.html#message")}</div>
-                <div class="footer-contact-details"><a href="contact.html#message">${EMAIL}</a><a href="${INSTAGRAM}" target="_blank" rel="noopener noreferrer">@mcgillconcretecanoe</a><a href="contact.html">McConnell Engineering Building, McGill University</a></div>
+
+                <div>
+                    <h2>Get in Touch ${doodle()}</h2>
+
+                    <p>
+                        Questions about our team,
+                        sponsorship or joining us?
+                    </p>
+
+                    ${button(
+                        "Contact Us →",
+                        "contact.html#message"
+                    )}
+                </div>
+
+                <div class="footer-contact-details">
+
+                    <a href="contact.html#message">
+                        ${EMAIL}
+                    </a>
+
+                    <a href="${INSTAGRAM}"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        @mcgillconcretecanoe
+                    </a>
+
+                    <a href="contact.html">
+                        McConnell Engineering Building,
+                        McGill University
+                    </a>
+
+                </div>
+
             </div>
-            <div class="footer-landscape" aria-hidden="true">${photo("mcgill-campus.png.png", "", "campus-art")}</div>
-        </section><footer class="site-footer">
+
+        </section>
+
+        <footer class="site-footer">
+
             <div class="container">
+
                 <div class="footer-grid">
+
                     <div>
                         <h3>McGill Concrete Canoe</h3>
+
                         <p>Designing. Building. Racing.</p>
+
                         <p>
                             Student Engineering Design Team<br>
                             McGill University<br>
@@ -123,6 +162,7 @@ function footer() {
 
                     <div>
                         <h3>Explore</h3>
+
                         <a href="about.html">About Us</a>
                         <a href="team.html">Our Team</a>
                         <a href="canoe.html">The Canoe</a>
@@ -131,25 +171,31 @@ function footer() {
 
                     <div>
                         <h3>Get Involved</h3>
+
                         <a href="join.html">Join Our Team</a>
+
                         <a href="sponsors.html#become-a-sponsor">
                             Become a Sponsor
                         </a>
+
                         <a href="newsletter.html">Newsletter</a>
                         <a href="contact.html">Contact Us</a>
                     </div>
 
                     <div>
                         <h3>Stay Connected</h3>
+
                         <a href="contact.html#message">
                             ${EMAIL}
                         </a>
+
                         <a href="${INSTAGRAM}"
                             target="_blank"
                             rel="noopener noreferrer">
                             Instagram: @mcgillconcretecanoe
                         </a>
                     </div>
+
                 </div>
 
                 <div class="copyright">
@@ -157,7 +203,17 @@ function footer() {
                     McGill Concrete Canoe.
                     All rights reserved.
                 </div>
+
             </div>
+
+            <div class="footer-landscape" aria-hidden="true">
+                ${photo(
+                    "mcgill-campus.png.png",
+                    "",
+                    "campus-art"
+                )}
+            </div>
+
         </footer>
     `;
 }
@@ -255,9 +311,14 @@ function captainCard(person) {
     return `
         <article class="captain-card">
             ${photo(person.image, person.name)}
+
             <div class="captain-info">
                 <h3>${person.name}</h3>
-                <p class="captain-role">${person.role}</p>
+
+                <p class="captain-role">
+                    ${person.role}
+                </p>
+
                 ${person.program ? `
                     <p class="captain-program">
                         ${person.program}
@@ -272,15 +333,22 @@ function captainSection(home = false) {
     return `
         <section class="section" id="captains">
             <div class="container">
+
                 <div class="section-heading center">
+
                     <p class="eyebrow">
                         The People Behind the Canoe
                     </p>
-                    <h2 class="underline">Meet the Captains</h2>
+
+                    <h2 class="underline">
+                        Meet the Captains
+                    </h2>
+
                     <p>
                         Meet the students bringing our
                         concrete canoe to life.
                     </p>
+
                 </div>
 
                 <div class="lead-grid">
@@ -298,6 +366,7 @@ function captainSection(home = false) {
                         ${button("Meet Our Team →", "team.html")}
                     </div>
                 ` : ""}
+
             </div>
         </section>
     `;
@@ -394,9 +463,14 @@ function subteamIcon(team) {
 function subteamCards() {
     return `
         <section class="section" id="subteams">
+
             <div class="container">
+
                 <div class="section-heading center">
-                    <h2 class="underline">Find Your Place</h2>
+                    <h2 class="underline">
+                        Find Your Place
+                    </h2>
+
                     <p>
                         Eight subteams. Different talents.
                         One concrete canoe.
@@ -404,20 +478,28 @@ function subteamCards() {
                 </div>
 
                 <div class="subteam-grid">
+
                     ${subteams.map(team => `
                         <article class="subteam-card">
+
                             <div class="subteam-icon">
                                 ${subteamIcon(team)}
                             </div>
+
                             <h3>${team.name}</h3>
                             <p>${team.short}</p>
+
                             <a href="team.html#${team.id}">
                                 Learn More →
                             </a>
+
                         </article>
                     `).join("")}
+
                 </div>
+
             </div>
+
         </section>
     `;
 }
@@ -425,30 +507,54 @@ function subteamCards() {
 function subteamDetails() {
     return `
         <section class="section">
+
             <div class="container">
+
                 <div class="section-heading center">
-                    <h2 class="underline">Our Subteams</h2>
-                    <p>Discover what each subteam brings to the canoe.</p>
+
+                    <h2 class="underline">
+                        Our Subteams
+                    </h2>
+
+                    <p>
+                        Discover what each subteam
+                        brings to the canoe.
+                    </p>
+
                 </div>
 
                 ${subteams.map(team => `
-                    <article class="subteam-detail" id="${team.id}">
+                    <article class="subteam-detail"
+                        id="${team.id}">
+
                         <div>
+
                             <div class="subteam-icon"
                                 style="margin:0 0 15px">
                                 ${subteamIcon(team)}
                             </div>
+
                             <h3>${team.name}</h3>
+
                             <p>${team.description}</p>
+
                             <p>
                                 <strong>Captains:</strong>
                                 ${team.captains}
                             </p>
+
                         </div>
-                        ${photo(team.image, team.name + " captains")}
+
+                        ${photo(
+                            team.image,
+                            team.name + " captains"
+                        )}
+
                     </article>
                 `).join("")}
+
             </div>
+
         </section>
     `;
 }
@@ -458,7 +564,10 @@ function subteamDetails() {
 function pageHero(title, subtitle, eyebrow = "") {
     return `
         <section class="page-hero">
-            ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ""}
+            ${eyebrow ? `
+                <p class="eyebrow">${eyebrow}</p>
+            ` : ""}
+
             <h1>${title}</h1>
             <p>${subtitle}</p>
         </section>
@@ -478,7 +587,9 @@ function cta(title, description, label, href) {
 function aboutSection() {
     return `
         <section class="section">
+
             <div class="container about-layout">
+
                 ${photo(
                     "captains-wide.png",
                     "McGill Concrete Canoe captains",
@@ -486,30 +597,40 @@ function aboutSection() {
                 )}
 
                 <div>
+
                     <h2 class="underline">
                         About Us ${doodle()}
                     </h2>
+
                     <p>
                         McGill Concrete Canoe is a multidisciplinary
                         student design team that takes on the challenge
                         of designing, building and racing a canoe
                         made entirely of concrete.
                     </p>
+
                     <p>
                         Through creativity, teamwork and hands-on
                         engineering, we challenge conventional ideas
                         about what concrete can do.
                     </p>
-                    ${button("Learn More →", "about.html", true)}
+
+                    ${button(
+                        "Learn More →",
+                        "about.html",
+                        true
+                    )}
+
                 </div>
 
-
             </div>
+
         </section>
     `;
 }
 
 function processSection(home = true) {
+
     const steps = [
         {
             title: "Design",
@@ -530,22 +651,32 @@ function processSection(home = true) {
 
     return `
         <section class="section">
+
             <div class="container process-layout">
+
                 <div>
+
                     <h2 class="underline">
-                        ${home ? "Our Process" : "From Concept to Competition"}
+                        ${home
+                            ? "Our Process"
+                            : "From Concept to Competition"}
                     </h2>
 
                     <div class="process-steps">
+
                         ${steps.map(step => `
                             <article class="process-step">
+
                                 <div class="process-icon">
                                     ${photo(step.image, step.title)}
                                 </div>
+
                                 <h3>${step.title}</h3>
                                 <p>${step.text}</p>
+
                             </article>
                         `).join("")}
+
                     </div>
 
                     ${home ? button(
@@ -553,6 +684,7 @@ function processSection(home = true) {
                         "canoe.html",
                         true
                     ) : ""}
+
                 </div>
 
                 ${photo(
@@ -560,7 +692,9 @@ function processSection(home = true) {
                     "McGill's decorated concrete canoe",
                     "process-photo"
                 )}
+
             </div>
+
         </section>
     `;
 }
@@ -568,8 +702,13 @@ function processSection(home = true) {
 function competitionSection() {
     return `
         <section class="section competition-section">
+
             <div class="container center">
-                <h2 class="underline">The Competition</h2>
+
+                <h2 class="underline">
+                    The Competition
+                </h2>
+
                 <p>
                     University teams come together to showcase
                     their engineering, creativity and paddling
@@ -578,10 +717,27 @@ function competitionSection() {
                 </p>
 
                 <div class="competition-gallery">
-                    ${photo("sunset.png", "Paddling at sunset")}
-                    ${photo("paddlingday.png", "Paddling practice")}
-                    ${photo("26.png", "Canoe team activities")}
-                    ${photo("captains launching boat.png", "Launching the canoe")}
+
+                    ${photo(
+                        "sunset.png",
+                        "Paddling at sunset"
+                    )}
+
+                    ${photo(
+                        "paddlingday.png",
+                        "Paddling practice"
+                    )}
+
+                    ${photo(
+                        "26.png",
+                        "Canoe team activities"
+                    )}
+
+                    ${photo(
+                        "captains launching boat.png",
+                        "Launching the canoe"
+                    )}
+
                 </div>
 
                 ${button(
@@ -589,7 +745,9 @@ function competitionSection() {
                     "competition.html",
                     true
                 )}
+
             </div>
+
         </section>
     `;
 }
@@ -599,11 +757,13 @@ function competitionSection() {
 function homePage() {
     return `
         <section class="hero">
+
             <img class="hero-photo"
                 src="${asset("last year comp race.png")}"
                 alt="McGill Concrete Canoe racing on the water">
 
             <div class="hero-content">
+
                 <p class="eyebrow">
                     McGill University · Engineering Design Team
                 </p>
@@ -618,7 +778,11 @@ function homePage() {
                     canoes made of concrete.
                 </p>
 
-                ${button("Meet the Team →", "team.html")}
+                ${button(
+                    "Meet the Team →",
+                    "team.html"
+                )}
+
             </div>
 
             ${photo(
@@ -626,6 +790,7 @@ function homePage() {
                 "",
                 "hero-waves"
             )}
+
         </section>
 
         ${aboutSection()}
@@ -653,7 +818,9 @@ function aboutPage() {
         )}
 
         <section class="section">
+
             <div class="container split-layout">
+
                 ${photo(
                     "captains-wide.png",
                     "McGill Concrete Canoe captains",
@@ -661,72 +828,113 @@ function aboutPage() {
                 )}
 
                 <div>
-                    <p class="eyebrow">More Than a Canoe</p>
-                    <h2 class="underline">Who We Are ${doodle()}</h2>
+
+                    <p class="eyebrow">
+                        More Than a Canoe
+                    </p>
+
+                    <h2 class="underline">
+                        Who We Are ${doodle()}
+                    </h2>
+
                     <p>
                         McGill Concrete Canoe brings together students
                         from different disciplines to tackle a unique
                         engineering challenge: making concrete float.
                     </p>
+
                     <p>
                         From developing lightweight concrete mixtures
                         to designing the hull and racing on the water,
                         our members turn classroom knowledge into
                         hands-on experience.
                     </p>
+
                     <p>
                         Our team is built on collaboration,
                         curiosity, creativity and a willingness
                         to try something unconventional.
                     </p>
+
                 </div>
+
             </div>
+
         </section>
 
-        <section class="section" style="background:var(--blue)">
+        <section class="section"
+            style="background:var(--blue)">
+
             <div class="container">
+
                 <div class="section-heading center">
-                    <h2 class="underline">What Drives Us</h2>
+                    <h2 class="underline">
+                        What Drives Us
+                    </h2>
                 </div>
 
                 <div class="card-grid">
+
                     <article class="info-card">
+
                         <h3>Innovation</h3>
+
                         <p>
                             Exploring new ideas and pushing the
                             possibilities of concrete engineering.
                         </p>
+
                     </article>
 
                     <article class="info-card">
+
                         <h3>Collaboration</h3>
+
                         <p>
                             Bringing different disciplines and
                             perspectives together.
                         </p>
+
                     </article>
 
                     <article class="info-card">
+
                         <h3>Hands-On Learning</h3>
+
                         <p>
                             Turning engineering concepts into
                             something we can build, test and race.
                         </p>
+
                     </article>
+
                 </div>
+
             </div>
+
         </section>
 
         <section class="section">
+
             <div class="container split-layout">
+
                 <div>
-                    <h2 class="underline">Made at McGill</h2>
+
+                    <h2 class="underline">
+                        Made at McGill
+                    </h2>
+
                     <p>
                         We are proud to be part of McGill's
                         student engineering design community
                         in Montréal, Québec.
                     </p>
-                    ${button("Meet Our Team →", "team.html")}
+
+                    ${button(
+                        "Meet Our Team →",
+                        "team.html"
+                    )}
+
                 </div>
 
                 ${photo(
@@ -734,7 +942,9 @@ function aboutPage() {
                     "McGill University illustration",
                     "campus-art"
                 )}
+
             </div>
+
         </section>
 
         ${cta(
@@ -757,13 +967,17 @@ function teamPage() {
         )}
 
         <section class="section">
+
             <div class="container">
+
                 ${photo(
                     "captains-wide.png",
                     "McGill Concrete Canoe leadership team",
                     "team-group"
                 )}
+
             </div>
+
         </section>
 
         ${captainSection()}
@@ -788,19 +1002,27 @@ function canoePage() {
         )}
 
         <section class="section">
+
             <div class="container split-layout">
+
                 <div>
-                    <h2 class="underline">Can Concrete Float?</h2>
+
+                    <h2 class="underline">
+                        Can Concrete Float?
+                    </h2>
+
                     <p>
                         A concrete canoe combines material science,
                         structural engineering and buoyancy.
                     </p>
+
                     <p>
                         By developing lightweight concrete mixtures
                         and designing a hull that displaces enough
                         water, our team creates a canoe capable
                         of floating and racing.
                     </p>
+
                 </div>
 
                 ${photo(
@@ -808,7 +1030,9 @@ function canoePage() {
                     "McGill concrete canoe",
                     "organic-photo"
                 )}
+
             </div>
+
         </section>
 
         ${processSection(false)}
@@ -832,21 +1056,28 @@ function competitionPage() {
         )}
 
         <section class="section">
+
             <div class="container split-layout">
+
                 <div>
+
                     <h2 class="underline">
-                        The Canadian National Concrete Canoe Competition
+                        The Canadian National Concrete
+                        Canoe Competition
                     </h2>
+
                     <p>
                         The competition brings university teams
                         together to demonstrate their technical
                         knowledge, creativity, canoe designs
                         and paddling abilities.
                     </p>
+
                     <p>
                         It is an opportunity to showcase our work
                         and connect with other student engineers.
                     </p>
+
                 </div>
 
                 ${photo(
@@ -854,19 +1085,28 @@ function competitionPage() {
                     "Concrete canoe competition",
                     "organic-photo"
                 )}
+
             </div>
+
         </section>
 
         ${competitionSection()}
 
         <section class="section">
+
             <div class="container center">
-                <h2 class="underline">Our Past Canoes</h2>
+
+                <h2 class="underline">
+                    Our Past Canoes
+                </h2>
+
                 <p>
                     More photos and details from previous
                     competition seasons will be added here.
                 </p>
+
             </div>
+
         </section>
     `;
 }
@@ -881,15 +1121,22 @@ function sponsorsPage() {
         )}
 
         <section class="section">
+
             <div class="container split-layout">
+
                 <div>
-                    <h2 class="underline">Make an Impact</h2>
+
+                    <h2 class="underline">
+                        Make an Impact
+                    </h2>
+
                     <p>
                         McGill Concrete Canoe relies on the
                         generosity and support of industry
                         partners to bring our engineering
                         projects to life.
                     </p>
+
                     <p>
                         Your support helps provide materials,
                         equipment, resources and opportunities
@@ -900,6 +1147,7 @@ function sponsorsPage() {
                         "Become a Sponsor →",
                         "#become-a-sponsor"
                     )}
+
                 </div>
 
                 ${photo(
@@ -907,7 +1155,9 @@ function sponsorsPage() {
                     "McGill Concrete Canoe team",
                     "organic-photo"
                 )}
+
             </div>
+
         </section>
 
         <section class="section"
@@ -915,64 +1165,101 @@ function sponsorsPage() {
             style="background:var(--blue)">
 
             <div class="container">
+
                 <div class="section-heading center">
-                    <h2 class="underline">Why Sponsor Us?</h2>
+
+                    <h2 class="underline">
+                        Why Sponsor Us?
+                    </h2>
+
                     <p>
                         Help students transform engineering
                         knowledge into real-world experience.
                     </p>
+
                 </div>
 
                 <div class="card-grid">
+
                     <article class="info-card">
+
                         <h3>Support Innovation</h3>
+
                         <p>
                             Help fund concrete research,
                             material testing, canoe design
                             and manufacturing.
                         </p>
+
                     </article>
 
                     <article class="info-card">
+
                         <h3>Invest in Students</h3>
+
                         <p>
                             Support the development of future
                             engineers through practical,
                             multidisciplinary experience.
                         </p>
+
                     </article>
 
                     <article class="info-card">
+
                         <h3>Build Connections</h3>
+
                         <p>
                             Connect your organization with
                             motivated students and explore
                             partnership opportunities.
                         </p>
+
                     </article>
+
                 </div>
 
-                <div class="center" style="margin-top:40px">
-                    <h3>Interested in Partnering With Us?</h3>
-                    <p>Reach out to discuss sponsorship opportunities.</p>
-                    <p><strong>${EMAIL}</strong></p>
+                <div class="center"
+                    style="margin-top:40px">
+
+                    <h3>
+                        Interested in Partnering With Us?
+                    </h3>
+
+                    <p>
+                        Reach out to discuss sponsorship opportunities.
+                    </p>
+
+                    <p>
+                        <strong>${EMAIL}</strong>
+                    </p>
 
                     ${button(
                         "Contact Our Team →",
                         "contact.html?subject=Sponsorship%20Inquiry#message"
                     )}
+
                 </div>
+
             </div>
+
         </section>
 
         <section class="section center">
+
             <div class="container">
-                <h2 class="underline">Thank You to Our Supporters</h2>
+
+                <h2 class="underline">
+                    Thank You to Our Supporters
+                </h2>
+
                 <p>
                     We are grateful to everyone who
                     contributes to the success of our team.
                 </p>
+
             </div>
+
         </section>
 
         ${cta(
@@ -995,16 +1282,26 @@ function newsletterPage() {
         )}
 
         <section class="section">
+
             <div class="container">
+
                 <div class="newsletter-box">
-                    <p class="eyebrow">Coming Soon</p>
-                    <h2 class="underline">Stay in the Loop</h2>
+
+                    <p class="eyebrow">
+                        Coming Soon
+                    </p>
+
+                    <h2 class="underline">
+                        Stay in the Loop
+                    </h2>
+
                     <p>
                         Our newsletter will share updates from
                         our subteams, behind-the-scenes stories,
                         competition highlights and milestones
                         throughout the year.
                     </p>
+
                     <p>
                         Our newsletter archive will be available
                         here once the first issue is published.
@@ -1014,28 +1311,42 @@ function newsletterPage() {
                         "Follow Us on Instagram →",
                         INSTAGRAM
                     )}
+
                 </div>
+
             </div>
+
         </section>
 
         <section class="section center">
+
             <div class="container">
-                <h2 class="underline">Newsletter Archive</h2>
-                <p>No issues published yet. Check back soon!</p>
+
+                <h2 class="underline">
+                    Newsletter Archive
+                </h2>
+
+                <p>
+                    No issues published yet.
+                    Check back soon!
+                </p>
 
                 <!--
                 FUTURE NEWSLETTER EXAMPLE:
 
                 <article class="info-card">
                     <h3>December 2026</h3>
+
                     <a class="btn"
-                       href="assets/newsletters/december-2026.pdf"
-                       target="_blank">
-                       Read Newsletter
+                        href="assets/newsletters/december-2026.pdf"
+                        target="_blank">
+                        Read Newsletter
                     </a>
                 </article>
                 -->
+
             </div>
+
         </section>
     `;
 }
@@ -1043,6 +1354,7 @@ function newsletterPage() {
 /* CONTACT PAGE */
 
 function contactPage() {
+
     const mapEmbed =
         "https://maps.google.com/maps?q=" +
         encodeURIComponent(MAP_QUERY) +
@@ -1059,9 +1371,15 @@ function contactPage() {
         )}
 
         <section class="section">
+
             <div class="container contact-layout">
+
                 <div class="contact-details">
-                    <h2 class="underline">Let's Get in Touch</h2>
+
+                    <h2 class="underline">
+                        Let's Get in Touch
+                    </h2>
+
                     <p>
                         Whether you're interested in joining
                         our team, becoming a sponsor or
@@ -1070,15 +1388,22 @@ function contactPage() {
                     </p>
 
                     <h3>Email Us</h3>
+
                     <p>
                         <a href="contact.html#message">
                             ${EMAIL}
                         </a>
                     </p>
 
-                    ${button("Send an Email →", "#message")}
+                    ${button(
+                        "Send an Email →",
+                        "#message"
+                    )}
 
-                    <h3 style="margin-top:30px">Instagram</h3>
+                    <h3 style="margin-top:30px">
+                        Instagram
+                    </h3>
+
                     <p>
                         <a href="${INSTAGRAM}"
                             target="_blank"
@@ -1088,7 +1413,9 @@ function contactPage() {
                     </p>
 
                     <div class="land-acknowledgment">
+
                         <h3>Land Acknowledgment</h3>
+
                         <p>
                             We would like to acknowledge that
                             McGill University is located on
@@ -1098,6 +1425,7 @@ function contactPage() {
                             the lands and waters on which we
                             gather for our activities.
                         </p>
+
                         <p>
                             Tiohtià:ke/Montréal is historically
                             known as a gathering place for
@@ -1105,6 +1433,7 @@ function contactPage() {
                             home to a diverse population of
                             Indigenous and other peoples.
                         </p>
+
                         <p>
                             We respect the continued connections
                             with the past, present and future
@@ -1112,7 +1441,9 @@ function contactPage() {
                             Indigenous and other peoples within
                             the Montreal community.
                         </p>
+
                     </div>
+
                 </div>
 
                 <form class="contact-form"
@@ -1122,7 +1453,10 @@ function contactPage() {
 
                     <h2>Send Us a Message</h2>
 
-                    <input type="hidden" name="_next" value="https://mcgillconcretecanoe.github.io/mcgill-concrete-canoe/thanks.html">
+                    <input type="hidden"
+                        name="_next"
+                        value="https://mcgillconcretecanoe.github.io/mcgill-concrete-canoe/thanks.html">
+
                     <input type="hidden"
                         name="_template"
                         value="table">
@@ -1133,7 +1467,10 @@ function contactPage() {
                         tabindex="-1"
                         autocomplete="off">
 
-                    <label for="name">Your Name</label>
+                    <label for="name">
+                        Your Name
+                    </label>
+
                     <input id="name"
                         name="name"
                         type="text"
@@ -1141,7 +1478,10 @@ function contactPage() {
                         placeholder="Your name"
                         required>
 
-                    <label for="email">Your Email</label>
+                    <label for="email">
+                        Your Email
+                    </label>
+
                     <input id="email"
                         name="email"
                         type="email"
@@ -1149,28 +1489,50 @@ function contactPage() {
                         placeholder="Your email address"
                         required>
 
-                    <label for="subject">Subject</label>
+                    <label for="subject">
+                        Subject
+                    </label>
+
                     <input id="subject"
                         name="_subject"
                         type="text"
                         placeholder="What is your message about?"
                         required>
 
-                    <label for="message-text">Message</label>
+                    <label for="message-text">
+                        Message
+                    </label>
+
                     <textarea id="message-text"
                         name="message"
                         placeholder="Write your message here..."
                         required></textarea>
 
-                    <button class="btn" type="submit">Send Message →</button>
-                    <p class="form-note">If the form is unavailable, <a href="mailto:${EMAIL}">email us directly</a>.</p>
+                    <button class="btn"
+                        type="submit">
+                        Send Message →
+                    </button>
+
+                    <p class="form-note">
+                        If the form is unavailable,
+                        <a href="mailto:${EMAIL}">
+                            email us directly
+                        </a>.
+                    </p>
+
                 </form>
+
             </div>
+
         </section>
 
         <section class="section" id="location">
+
             <div class="container center">
-                <h2 class="underline">Where to Find Us</h2>
+
+                <h2 class="underline">
+                    Where to Find Us
+                </h2>
 
                 <p>
                     McConnell Engineering Building<br>
@@ -1187,14 +1549,18 @@ function contactPage() {
                 </iframe>
 
                 <div style="margin-top:25px">
+
                     <a class="btn btn-outline"
                         href="${mapLink}"
                         target="_blank"
                         rel="noopener noreferrer">
                         Open in Google Maps →
                     </a>
+
                 </div>
+
             </div>
+
         </section>
     `;
 }
@@ -1209,14 +1575,21 @@ function joinPage() {
         )}
 
         <section class="section">
+
             <div class="container split-layout">
+
                 <div>
-                    <h2 class="underline">Make Your Mark</h2>
+
+                    <h2 class="underline">
+                        Make Your Mark
+                    </h2>
+
                     <p>
                         Interested in engineering, design,
                         construction, business, communications
                         or paddling?
                     </p>
+
                     <p>
                         McGill Concrete Canoe offers opportunities
                         to develop practical skills, meet new people
@@ -1228,6 +1601,7 @@ function joinPage() {
                         "Contact Us About Joining →",
                         "contact.html?subject=Joining%20the%20Team#message"
                     )}
+
                 </div>
 
                 ${photo(
@@ -1235,7 +1609,9 @@ function joinPage() {
                     "McGill Concrete Canoe team",
                     "organic-photo"
                 )}
+
             </div>
+
         </section>
 
         ${subteamCards()}
@@ -1263,7 +1639,17 @@ const pages = {
     "join.html": joinPage
 };
 
-const renderPage = currentPage === "thanks.html" ? () => pageHero("Thank You!", "Your message has been submitted. We look forward to hearing from you.") + `<section class="section center">${button("Return Home →", "index.html")}</section>` : (pages[currentPage] || homePage);
+const renderPage =
+    currentPage === "thanks.html"
+        ? () =>
+            pageHero(
+                "Thank You!",
+                "Your message has been submitted. We look forward to hearing from you."
+            ) +
+            `<section class="section center">
+                ${button("Return Home →", "index.html")}
+            </section>`
+        : (pages[currentPage] || homePage);
 
 document.getElementById("app").innerHTML =
     header() +
@@ -1272,11 +1658,16 @@ document.getElementById("app").innerHTML =
 
 /* MOBILE NAVIGATION */
 
-const menuButton = document.querySelector(".menu-toggle");
-const navLinks = document.querySelector(".nav-links");
+const menuButton =
+    document.querySelector(".menu-toggle");
+
+const navLinks =
+    document.querySelector(".nav-links");
 
 menuButton.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("open");
+
+    const isOpen =
+        navLinks.classList.toggle("open");
 
     menuButton.setAttribute(
         "aria-expanded",
@@ -1285,41 +1676,56 @@ menuButton.addEventListener("click", () => {
 });
 
 navLinks.querySelectorAll("a").forEach(link => {
+
     link.addEventListener("click", () => {
+
         navLinks.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
+
+        menuButton.setAttribute(
+            "aria-expanded",
+            "false"
+        );
     });
 });
 
 /* AUTOMATIC CONTACT SUBJECT */
 
-const subjectField = document.getElementById("subject");
+const subjectField =
+    document.getElementById("subject");
 
 if (subjectField) {
-    const params = new URLSearchParams(location.search);
+
+    const params =
+        new URLSearchParams(location.search);
 
     if (params.has("subject")) {
-        subjectField.value = params.get("subject");
+        subjectField.value =
+            params.get("subject");
     }
 }
 
 /* IMAGE FILENAME FALLBACK */
 
 document.querySelectorAll("img").forEach(img => {
-    const original = img.getAttribute("src");
+
+    const original =
+        img.getAttribute("src");
 
     if (!original) return;
 
     const candidates = [original];
 
     if (!/\.(png|jpg|jpeg|webp)$/i.test(original)) {
+
         candidates.push(original + ".png");
         candidates.push(original + ".jpg");
         candidates.push(original + ".jpeg");
     }
 
     if (original.includes("Amber%20Ngyuen")) {
-        const corrected = original.replace("Ngyuen", "Nguyen");
+
+        const corrected =
+            original.replace("Ngyuen", "Nguyen");
 
         candidates.push(corrected);
         candidates.push(corrected + ".png");
@@ -1330,6 +1736,7 @@ document.querySelectorAll("img").forEach(img => {
     let attempt = 0;
 
     function retryImage() {
+
         attempt++;
 
         if (attempt < candidates.length) {
@@ -1347,10 +1754,15 @@ document.querySelectorAll("img").forEach(img => {
 /* SECTION LINKS */
 
 if (location.hash) {
+
     requestAnimationFrame(() => {
-        const target = document.getElementById(
-            decodeURIComponent(location.hash.slice(1))
-        );
+
+        const target =
+            document.getElementById(
+                decodeURIComponent(
+                    location.hash.slice(1)
+                )
+            );
 
         if (target) {
             target.scrollIntoView();
