@@ -1,1359 +1,1271 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap');
 
-const IMAGE_PATH = "assets/images/";
-
-const EMAIL = "concrete.canoe@mcgilleus.ca";
-
-const INSTAGRAM =
-    "https://www.instagram.com/mcgillconcretecanoe/";
-
-const MAP_QUERY =
-    "McConnell Engineering Building, McGill University, Montreal, Quebec, Canada";
-
-const currentPage =
-    location.pathname.split("/").pop() || "index.html";
-
-function asset(filename) {
-    return IMAGE_PATH + encodeURIComponent(filename);
+:root {
+    --navy: #173b50;
+    --coral: #e87d69;
+    --cream: #f7f2e8;
+    --paper: #fffdf7;
+    --blue: #d3e7ee;
+    --yellow: #f7e4ae;
+    --pink: #f5cfc2;
+    --green: #d4e5da;
+    --white: #ffffff;
+    --heading: 'Caveat', cursive;
+    --body: 'Montserrat', sans-serif;
 }
 
-function photo(filename, alt, className = "") {
-    return `<img
-        src="${asset(filename)}"
-        alt="${alt}"
-        class="${className}"
-        loading="lazy"
-    >`;
+* {
+    box-sizing: border-box;
 }
 
-function button(text, href, outline = false) {
-    return `<a class="btn ${outline ? "btn-outline" : ""}"
-        href="${href}">${text}</a>`;
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
 }
 
-function doodle() {
-    return `
-        <span class="doodle" aria-hidden="true">
-            <svg viewBox="0 0 48 48"
-                width="42" height="42"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="4"
-                stroke-linecap="round">
-                <path d="M8 28 L20 8"/>
-                <path d="M17 34 L38 17"/>
-                <path d="M23 41 L44 35"/>
-            </svg>
-        </span>
-    `;
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--navy);
+    font-family: var(--body);
+    font-size: 15px;
+    line-height: 1.8;
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--heading);
+    line-height: 1.1;
+    margin: 0 0 20px;
+}
+
+h1 {
+    font-size: clamp(54px, 6vw, 96px);
+}
+
+h2 {
+    font-size: clamp(38px, 4vw, 58px);
+}
+
+h3 {
+    font-size: 32px;
+}
+
+p {
+    margin: 0 0 18px;
+}
+
+.container {
+    width: min(1200px, 90%);
+    margin: auto;
+}
+
+.section {
+    padding: 85px 0;
+}
+
+.center {
+    text-align: center;
+}
+
+.section-heading {
+    margin-bottom: 40px;
+}
+
+.section-heading p {
+    max-width: 750px;
+    margin: 15px auto;
+}
+
+.eyebrow {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.underline {
+    display: inline-block;
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.underline::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 5%;
+    width: 90%;
+    height: 4px;
+    background: var(--coral);
+    border-radius: 50%;
+    transform: rotate(-2deg);
 }
 
 /* NAVIGATION */
 
-const navigation = [
-    ["Home", "index.html"],
-    ["About Us", "about.html"],
-    ["Our Team", "team.html"],
-    ["The Canoe", "canoe.html"],
-    ["Competition & Portfolio", "competition.html"],
-    ["Sponsors", "sponsors.html"],
-    ["Newsletter", "newsletter.html"],
-    ["Contact Us", "contact.html"],
-    ["Join Us ♡", "join.html"]
-];
-
-function header() {
-    return `
-        <header class="site-header">
-            <div class="nav-container">
-                <a class="brand" href="index.html">
-                    ${photo(
-                        "mcgill_concrete_canoe_logo.jpg",
-                        "McGill Concrete Canoe logo"
-                    )}
-                    <span>McGill Concrete Canoe</span>
-                </a>
-
-                <button class="menu-toggle"
-                    aria-label="Open navigation"
-                    aria-expanded="false"
-                    aria-controls="navigation">
-                    ☰
-                </button>
-
-                <ul class="nav-links" id="navigation">
-                    ${navigation.map(([name, href]) => `
-                        <li>
-                            <a href="${href}"
-                                class="
-                                ${currentPage === href ? "active" : ""}
-                                ${href === "join.html" ? "join-link" : ""}
-                                ">
-                                ${name}
-                            </a>
-                        </li>
-                    `).join("")}
-                </ul>
-            </div>
-        </header>
-    `;
+.site-header {
+    background: var(--cream);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 15px #173b5008;
 }
 
-/* FOOTER */
-
-function footer() {
-    return `
-        <section class="footer-contact">
-            <div class="container footer-contact-content">
-                <div><h2>Get in Touch ${doodle()}</h2><p>Questions about our team, sponsorship or joining us?</p>${button("Contact Us →", "contact.html#message")}</div>
-                <div class="footer-contact-details"><a href="contact.html#message">${EMAIL}</a><a href="${INSTAGRAM}" target="_blank" rel="noopener noreferrer">@mcgillconcretecanoe</a><a href="contact.html">McConnell Engineering Building, McGill University</a></div>
-            </div>
-            <div class="footer-landscape" aria-hidden="true">${photo("mcgill-campus.png.png", "", "campus-art")}</div>
-        </section><footer class="site-footer">
-            <div class="container">
-                <div class="footer-grid">
-                    <div>
-                        <h3>McGill Concrete Canoe</h3>
-                        <p>Designing. Building. Racing.</p>
-                        <p>
-                            Student Engineering Design Team<br>
-                            McGill University<br>
-                            Montréal, Québec, Canada
-                        </p>
-                    </div>
-
-                    <div>
-                        <h3>Explore</h3>
-                        <a href="about.html">About Us</a>
-                        <a href="team.html">Our Team</a>
-                        <a href="canoe.html">The Canoe</a>
-                        <a href="competition.html">Competition</a>
-                    </div>
-
-                    <div>
-                        <h3>Get Involved</h3>
-                        <a href="join.html">Join Our Team</a>
-                        <a href="sponsors.html#become-a-sponsor">
-                            Become a Sponsor
-                        </a>
-                        <a href="newsletter.html">Newsletter</a>
-                        <a href="contact.html">Contact Us</a>
-                    </div>
-
-                    <div>
-                        <h3>Stay Connected</h3>
-                        <a href="contact.html#message">
-                            ${EMAIL}
-                        </a>
-                        <a href="${INSTAGRAM}"
-                            target="_blank"
-                            rel="noopener noreferrer">
-                            Instagram: @mcgillconcretecanoe
-                        </a>
-                    </div>
-                </div>
-
-                <div class="copyright">
-                    © ${new Date().getFullYear()}
-                    McGill Concrete Canoe.
-                    All rights reserved.
-                </div>
-            </div>
-        </footer>
-    `;
+.nav-container {
+    width: min(1450px, 94%);
+    margin: auto;
+    min-height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
 }
 
-/* CAPTAIN INFORMATION */
-
-const captains = [
-    {
-        name: "Thomas Hoffman",
-        role: "Team Co-Captain",
-        program: "U4 · Mechanical Engineering",
-        image: "Thomas Hoffman Team Captain.png"
-    },
-    {
-        name: "Alina Armbruster",
-        role: "Team Co-Captain",
-        program: "U4 · Civil Engineering",
-        image: "Alina Armbruster Team Captain.png"
-    },
-    {
-        name: "Henry Thompson",
-        role: "HDSA Captain",
-        program: "U1 · Civil Engineering",
-        image: "Henry Thompson HDSA Captain.png"
-    },
-    {
-        name: "Nathan Molho",
-        role: "HDSA Captain",
-        program: "U1 · Materials Engineering",
-        image: "Nathan Molho HDSA Captain.png"
-    },
-    {
-        name: "Kate Feghali",
-        role: "Mixing Captain",
-        program: "U1 · Chemical Engineering",
-        image: "Kate Feghali Mixing Captain.png"
-    },
-    {
-        name: "Olivia Zaccagnini",
-        role: "Mixing Co-Captain",
-        program: "U4 · Civil Engineering",
-        image: "Olivia Zaccagnini Mixing co captain.png"
-    },
-    {
-        name: "McKenzie Sprinkhuysen",
-        role: "Construction Captain",
-        program: "U2 · Civil Engineering",
-        image: "McKenzie Sprinkhuysen Construction Captain.png"
-    },
-    {
-        name: "Anna Murr",
-        role: "Construction Captain",
-        program: "U2 · Chemical Engineering",
-        image: "Anna Murr Construction Captain.png"
-    },
-    {
-        name: "Lucas Korzeniowski",
-        role: "Paddling Captain",
-        program: "U1 · Materials Engineering",
-        image: "Lucas Korzeniowski Paddling Captain.png"
-    },
-    {
-        name: "Jade Volluet",
-        role: "Paddling Captain",
-        program: "U2 · Materials Engineering",
-        image: "Jade Volluet Paddling Captain.png"
-    },
-    {
-        name: "Xin-En Tan",
-        role: "Business Captain",
-        program: "U1 · Chemical Engineering",
-        image: "Xin-En Tan Business Captain.png"
-    },
-    {
-        name: "Amber Nguyen",
-        role: "Project Management Captain",
-        program: "U2 · Chemical Engineering",
-        image: "amber-nguyen.png"
-    },
-    {
-        name: "Argho Chowdhury",
-        role: "Communications Captain",
-        program: "U1 · Chemical Engineering",
-        image: "Argho Chowdhury Communications Captain.png"
-    },
-    {
-        name: "Angelin Hou",
-        role: "Aesthetics Captain",
-        program: "U3 · Architecture",
-        image: "Angelin Hou Aesthetic Captain.png"
-    }
-];
-
-function captainCard(person) {
-    return `
-        <article class="captain-card">
-            ${photo(person.image, person.name)}
-            <div class="captain-info">
-                <h3>${person.name}</h3>
-                <p class="captain-role">${person.role}</p>
-                ${person.program ? `
-                    <p class="captain-program">
-                        ${person.program}
-                    </p>
-                ` : ""}
-            </div>
-        </article>
-    `;
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
 }
 
-function captainSection(home = false) {
-    return `
-        <section class="section" id="captains">
-            <div class="container">
-                <div class="section-heading center">
-                    <p class="eyebrow">
-                        The People Behind the Canoe
-                    </p>
-                    <h2 class="underline">Meet the Captains</h2>
-                    <p>
-                        Meet the students bringing our
-                        concrete canoe to life.
-                    </p>
-                </div>
+.brand img {
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
 
-                <div class="lead-grid">
-                    ${captains.slice(0, 2)
-                        .map(captainCard).join("")}
-                </div>
+.brand span {
+    font-family: var(--heading);
+    font-size: 25px;
+    font-weight: 700;
+}
 
-                <div class="captain-grid">
-                    ${captains.slice(2)
-                        .map(captainCard).join("")}
-                </div>
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 19px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
 
-                ${home ? `
-                    <div class="center" style="margin-top:35px">
-                        ${button("Meet Our Team →", "team.html")}
-                    </div>
-                ` : ""}
-            </div>
-        </section>
-    `;
+.nav-links a {
+    font-family: var(--heading);
+    font-size: 21px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #b94f3e;
+}
+
+.nav-links .join-link {
+    background: var(--coral);
+    padding: 10px 22px;
+    border-radius: 40px;
+    color: var(--navy);
+}
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: transparent;
+    color: var(--navy);
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* BUTTONS */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 25px;
+    border-radius: 40px;
+    background: var(--coral);
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 700;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform .2s, background .2s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    background: #f29b89;
+}
+
+.btn-outline {
+    background: transparent;
+    border-color: var(--navy);
+}
+
+.btn-outline:hover {
+    background: var(--blue);
+}
+
+.btn:focus-visible,
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #ad4939;
+    outline-offset: 4px;
+}
+
+/* HOMEPAGE HERO */
+
+.hero {
+    position: relative;
+    min-height: clamp(540px, 43vw, 700px);
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 65px 5% 150px;
+    background: var(--cream);
+}
+
+.hero-photo {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 34%;
+    width: 66%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 48%;
+    z-index: -4;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        var(--cream) 0%,
+        var(--cream) 29%,
+        rgba(247,242,232,.96) 35%,
+        rgba(247,242,232,.65) 43%,
+        transparent 60%
+    );
+    z-index: -3;
+}
+
+.hero-content {
+    position: relative;
+    width: 49%;
+    max-width: 690px;
+    z-index: 3;
+}
+
+.hero-content h1 {
+    font-size: clamp(56px, 5.7vw, 94px);
+    line-height: .98;
+    margin: 25px 0;
+}
+
+.hero-content .hero-description {
+    font-size: 20px;
+    font-weight: 600;
+    max-width: 430px;
+}
+
+.hero-waves {
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: clamp(120px, 15vw, 210px);
+    object-fit: fill;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.doodle {
+    display: inline-block;
+    width: 42px;
+    height: 42px;
+    vertical-align: middle;
+    color: var(--coral);
+}
+
+.doodle svg {
+    width: 42px;
+    height: 42px;
+}
+
+/* ABOUT */
+
+.about-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: clamp(28px, 5vw, 80px);
+}
+
+.organic-photo {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 36px 65px 42px 60px;
+    border: 7px solid var(--blue);
+}
+
+.campus-art {
+    width: 100%;
+    mix-blend-mode: multiply;
+    mask-image: radial-gradient(
+        ellipse at center,
+        black 45%,
+        rgba(0,0,0,.85) 60%,
+        transparent 78%
+    );
+}
+
+.split-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+/* OUR PROCESS */
+
+.process-layout {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    align-items: center;
+    gap: clamp(30px, 5vw, 80px);
+}
+
+.process-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 35px 0;
+}
+
+.process-step {
+    text-align: center;
+    position: relative;
+    background: var(--blue);
+    border-radius: 24px;
+    padding: 22px 12px;
+}
+
+.process-step:nth-child(2) {
+    background: var(--yellow);
+}
+
+.process-step:nth-child(3) {
+    background: var(--pink);
+}
+
+.process-step p {
+    font-size: 14px;
+}
+
+.process-icon {
+    width: 100%;
+    height: 85px;
+    margin: 0 auto 15px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+}
+
+.process-icon img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+}
+
+.process-photo {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 560px;
+    object-fit: contain;
+    justify-self: center;
+    margin: 0;
+    border: 7px solid var(--yellow);
+    border-radius: 38px 55px 42px 48px;
 }
 
 /* SUBTEAMS */
 
-const subteams = [
-    {
-        id: "hdsa",
-        name: "HDSA",
-        icon: "📐",
-        short: "Engineering the shape and structure of our canoe.",
-        description: "The HDSA subteam works on hull geometry, structural analysis, stability and engineering design to develop an efficient, lightweight and durable canoe.",
-        captains: "Henry Thompson and Nathan Molho",
-        image: "HDSA Captains.png"
-    },
-    {
-        id: "mixing",
-        name: "Mixing",
-        icon: "concrete",
-        short: "Developing concrete that is lightweight and strong.",
-        description: "The Mixing subteam develops and tests concrete formulations, investigating material properties, density, strength and durability to create a suitable competition mix.",
-        captains: "Kate Feghali and Olivia Zaccagnini",
-        image: "Mixing Captains.png"
-    },
-    {
-        id: "construction",
-        name: "Construction",
-        icon: "🛠️",
-        short: "Turning engineering designs into a real canoe.",
-        description: "The Construction subteam brings the canoe to life through mould preparation, casting, reinforcement, finishing and hands-on manufacturing.",
-        captains: "McKenzie Sprinkhuysen and Anna Murr",
-        image: "Construction Captains.png"
-    },
-    {
-        id: "paddling",
-        name: "Paddling",
-        icon: "🛶",
-        short: "Taking our engineering from land to water.",
-        description: "The Paddling subteam trains on the water, develops paddling techniques and prepares the team for competition races.",
-        captains: "Lucas Korzeniowski and Jade Volluet",
-        image: "Paddling Captains.png"
-    },
-    {
-        id: "aesthetics",
-        name: "Aesthetics",
-        icon: "🎨",
-        short: "Giving our canoe its own personality.",
-        description: "The Aesthetics subteam develops the canoe's visual identity, artistic theme, decorative details and overall presentation.",
-        captains: "Angelin Hou",
-        image: "Angelin Hou Aesthetic Captain.png"
-    },
-    {
-        id: "communications",
-        name: "Communications",
-        icon: "📣",
-        short: "Sharing our story beyond the workshop.",
-        description: "The Communications subteam manages branding, photography, social media, newsletters, outreach and the team's public presence.",
-        captains: "Argho Chowdhury",
-        image: "Argho Chowdhury Communications Captain.png"
-    },
-    {
-        id: "business",
-        name: "Business",
-        icon: "🤝",
-        short: "Building partnerships that keep us afloat.",
-        description: "The Business subteam supports sponsorship, financial planning, fundraising and relationships with industry partners.",
-        captains: "Xin-En Tan",
-        image: "Xin-En Tan Business Captain.png"
-    },
-    {
-        id: "project-management",
-        name: "Project Management",
-        icon: "📋",
-        short: "Keeping the entire team moving forward.",
-        description: "The Project Management subteam coordinates schedules, resources, milestones and communication between the different subteams.",
-        captains: "Amber Nguyen",
-        image: "amber-nguyen.png"
-    }
-];
-
-function subteamIcon(team) {
-    if (team.icon === "concrete") {
-        return photo(
-            "build-clean.png",
-            "Concrete mixing bucket and trowel"
-        );
-    }
-
-    return team.icon;
+.subteam-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
 }
 
-function subteamCards() {
-    return `
-        <section class="section" id="subteams">
-            <div class="container">
-                <div class="section-heading center">
-                    <h2 class="underline">Find Your Place</h2>
-                    <p>
-                        Eight subteams. Different talents.
-                        One concrete canoe.
-                    </p>
-                </div>
-
-                <div class="subteam-grid">
-                    ${subteams.map(team => `
-                        <article class="subteam-card">
-                            <div class="subteam-icon">
-                                ${subteamIcon(team)}
-                            </div>
-                            <h3>${team.name}</h3>
-                            <p>${team.short}</p>
-                            <a href="team.html#${team.id}">
-                                Learn More →
-                            </a>
-                        </article>
-                    `).join("")}
-                </div>
-            </div>
-        </section>
-    `;
+.subteam-card {
+    text-align: center;
+    border-radius: 28px 24px 30px 22px;
+    padding: 30px 20px;
+    background: var(--blue);
+    transition: transform .2s;
 }
 
-function subteamDetails() {
-    return `
-        <section class="section">
-            <div class="container">
-                <div class="section-heading center">
-                    <h2 class="underline">Our Subteams</h2>
-                    <p>Discover what each subteam brings to the canoe.</p>
-                </div>
-
-                ${subteams.map(team => `
-                    <article class="subteam-detail" id="${team.id}">
-                        <div>
-                            <div class="subteam-icon"
-                                style="margin:0 0 15px">
-                                ${subteamIcon(team)}
-                            </div>
-                            <h3>${team.name}</h3>
-                            <p>${team.description}</p>
-                            <p>
-                                <strong>Captains:</strong>
-                                ${team.captains}
-                            </p>
-                        </div>
-                        ${photo(team.image, team.name + " captains")}
-                    </article>
-                `).join("")}
-            </div>
-        </section>
-    `;
+.subteam-card:nth-child(4n + 2) {
+    background: var(--yellow);
 }
 
-/* REUSABLE SECTIONS */
-
-function pageHero(title, subtitle, eyebrow = "") {
-    return `
-        <section class="page-hero">
-            ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ""}
-            <h1>${title}</h1>
-            <p>${subtitle}</p>
-        </section>
-    `;
+.subteam-card:nth-child(4n + 3) {
+    background: var(--pink);
 }
 
-function cta(title, description, label, href) {
-    return `
-        <section class="cta-section">
-            <h2>${title}</h2>
-            <p>${description}</p>
-            ${button(label, href)}
-        </section>
-    `;
+.subteam-card:nth-child(4n + 4) {
+    background: var(--green);
 }
 
-function aboutSection() {
-    return `
-        <section class="section">
-            <div class="container about-layout">
-                ${photo(
-                    "captains-wide.png",
-                    "McGill Concrete Canoe captains",
-                    "organic-photo"
-                )}
-
-                <div>
-                    <h2 class="underline">
-                        About Us ${doodle()}
-                    </h2>
-                    <p>
-                        McGill Concrete Canoe is a multidisciplinary
-                        student design team that takes on the challenge
-                        of designing, building and racing a canoe
-                        made entirely of concrete.
-                    </p>
-                    <p>
-                        Through creativity, teamwork and hands-on
-                        engineering, we challenge conventional ideas
-                        about what concrete can do.
-                    </p>
-                    ${button("Learn More →", "about.html", true)}
-                </div>
-
-
-            </div>
-        </section>
-    `;
+.subteam-card:hover {
+    transform: translateY(-6px);
 }
 
-function processSection(home = true) {
-    const steps = [
-        {
-            title: "Design",
-            image: "design-icon.png.png",
-            text: "Developing an efficient, lightweight and durable concrete canoe through engineering and innovation."
-        },
-        {
-            title: "Build",
-            image: "build-clean.png",
-            text: "Developing concrete mixes, constructing the mould, casting and finishing our competition canoe."
-        },
-        {
-            title: "Test",
-            image: "test-icon.png.png",
-            text: "Evaluating strength, buoyancy, durability and paddling performance."
-        }
-    ];
-
-    return `
-        <section class="section">
-            <div class="container process-layout">
-                <div>
-                    <h2 class="underline">
-                        ${home ? "Our Process" : "From Concept to Competition"}
-                    </h2>
-
-                    <div class="process-steps">
-                        ${steps.map(step => `
-                            <article class="process-step">
-                                <div class="process-icon">
-                                    ${photo(step.image, step.title)}
-                                </div>
-                                <h3>${step.title}</h3>
-                                <p>${step.text}</p>
-                            </article>
-                        `).join("")}
-                    </div>
-
-                    ${home ? button(
-                        "Explore Our Canoe →",
-                        "canoe.html",
-                        true
-                    ) : ""}
-                </div>
-
-                ${photo(
-                    "Copy of MEET THE CAPTAINS (4).png",
-                    "McGill's decorated concrete canoe",
-                    "process-photo"
-                )}
-            </div>
-        </section>
-    `;
+.subteam-card h3 {
+    font-size: 29px;
+    margin: 14px 0;
 }
 
-function competitionSection() {
-    return `
-        <section class="section competition-section">
-            <div class="container center">
-                <h2 class="underline">The Competition</h2>
-                <p>
-                    University teams come together to showcase
-                    their engineering, creativity and paddling
-                    skills at the Canadian National Concrete
-                    Canoe Competition.
-                </p>
-
-                <div class="competition-gallery">
-                    ${photo("sunset.png", "Paddling at sunset")}
-                    ${photo("paddlingday.png", "Paddling practice")}
-                    ${photo("26.png", "Canoe team activities")}
-                    ${photo("captains launching boat.png", "Launching the canoe")}
-                </div>
-
-                ${button(
-                    "Explore Our Portfolio →",
-                    "competition.html",
-                    true
-                )}
-            </div>
-        </section>
-    `;
+.subteam-card p {
+    font-size: 13px;
+    min-height: 65px;
 }
 
-/* HOMEPAGE */
-
-function homePage() {
-    return `
-        <section class="hero">
-            <img class="hero-photo"
-                src="${asset("last year comp race.png")}"
-                alt="McGill Concrete Canoe racing on the water">
-
-            <div class="hero-content">
-                <p class="eyebrow">
-                    McGill University · Engineering Design Team
-                </p>
-
-                <h1>
-                    McGill ${doodle()}<br>
-                    Concrete Canoe
-                </h1>
-
-                <p class="hero-description">
-                    Designing, building and racing
-                    canoes made of concrete.
-                </p>
-
-                ${button("Meet the Team →", "team.html")}
-            </div>
-
-            ${photo(
-                "hero-wave-overlay.png",
-                "",
-                "hero-waves"
-            )}
-        </section>
-
-        ${aboutSection()}
-        ${processSection()}
-        ${subteamCards()}
-        ${competitionSection()}
-        ${captainSection(true)}
-
-        ${cta(
-            "Get Involved!",
-            "Interested in engineering, design, creativity or hands-on building? Come be part of our team.",
-            "Join Our Team →",
-            "join.html"
-        )}
-    `;
+.subteam-card a {
+    font-weight: 700;
+    font-size: 13px;
 }
 
-/* ABOUT PAGE */
-
-function aboutPage() {
-    return `
-        ${pageHero(
-            "About Us",
-            "Challenging what is possible, one canoe at a time."
-        )}
-
-        <section class="section">
-            <div class="container split-layout">
-                ${photo(
-                    "captains-wide.png",
-                    "McGill Concrete Canoe captains",
-                    "organic-photo"
-                )}
-
-                <div>
-                    <p class="eyebrow">More Than a Canoe</p>
-                    <h2 class="underline">Who We Are ${doodle()}</h2>
-                    <p>
-                        McGill Concrete Canoe brings together students
-                        from different disciplines to tackle a unique
-                        engineering challenge: making concrete float.
-                    </p>
-                    <p>
-                        From developing lightweight concrete mixtures
-                        to designing the hull and racing on the water,
-                        our members turn classroom knowledge into
-                        hands-on experience.
-                    </p>
-                    <p>
-                        Our team is built on collaboration,
-                        curiosity, creativity and a willingness
-                        to try something unconventional.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <section class="section" style="background:var(--blue)">
-            <div class="container">
-                <div class="section-heading center">
-                    <h2 class="underline">What Drives Us</h2>
-                </div>
-
-                <div class="card-grid">
-                    <article class="info-card">
-                        <h3>Innovation</h3>
-                        <p>
-                            Exploring new ideas and pushing the
-                            possibilities of concrete engineering.
-                        </p>
-                    </article>
-
-                    <article class="info-card">
-                        <h3>Collaboration</h3>
-                        <p>
-                            Bringing different disciplines and
-                            perspectives together.
-                        </p>
-                    </article>
-
-                    <article class="info-card">
-                        <h3>Hands-On Learning</h3>
-                        <p>
-                            Turning engineering concepts into
-                            something we can build, test and race.
-                        </p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section class="section">
-            <div class="container split-layout">
-                <div>
-                    <h2 class="underline">Made at McGill</h2>
-                    <p>
-                        We are proud to be part of McGill's
-                        student engineering design community
-                        in Montréal, Québec.
-                    </p>
-                    ${button("Meet Our Team →", "team.html")}
-                </div>
-
-                ${photo(
-                    "mcgill-campus.png.png",
-                    "McGill University illustration",
-                    "campus-art"
-                )}
-            </div>
-        </section>
-
-        ${cta(
-            "Build Something Extraordinary",
-            "Find your place on our team.",
-            "Join Us →",
-            "join.html"
-        )}
-    `;
+.subteam-icon {
+    width: 65px;
+    height: 65px;
+    margin: auto;
+    display: grid;
+    place-items: center;
+    font-size: 35px;
 }
 
-/* TEAM PAGE */
-
-function teamPage() {
-    return `
-        ${pageHero(
-            "Our Team",
-            "Different backgrounds. Shared ambitions. One concrete canoe.",
-            "The People Behind the Canoe"
-        )}
-
-        <section class="section">
-            <div class="container">
-                ${photo(
-                    "captains-wide.png",
-                    "McGill Concrete Canoe leadership team",
-                    "team-group"
-                )}
-            </div>
-        </section>
-
-        ${captainSection()}
-        ${subteamDetails()}
-
-        ${cta(
-            "Find Your Place",
-            "There are many ways to contribute to our team.",
-            "Join Our Team →",
-            "join.html"
-        )}
-    `;
+.subteam-icon img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
 }
 
-/* CANOE PAGE */
-
-function canoePage() {
-    return `
-        ${pageHero(
-            "The Canoe",
-            "Engineering something that challenges expectations."
-        )}
-
-        <section class="section">
-            <div class="container split-layout">
-                <div>
-                    <h2 class="underline">Can Concrete Float?</h2>
-                    <p>
-                        A concrete canoe combines material science,
-                        structural engineering and buoyancy.
-                    </p>
-                    <p>
-                        By developing lightweight concrete mixtures
-                        and designing a hull that displaces enough
-                        water, our team creates a canoe capable
-                        of floating and racing.
-                    </p>
-                </div>
-
-                ${photo(
-                    "Copy of MEET THE CAPTAINS (4).png",
-                    "McGill concrete canoe",
-                    "organic-photo"
-                )}
-            </div>
-        </section>
-
-        ${processSection(false)}
-
-        ${cta(
-            "See Our Work in Action",
-            "Discover the competition and our team's portfolio.",
-            "Explore Our Portfolio →",
-            "competition.html"
-        )}
-    `;
+.subteam-detail {
+    background: var(--paper);
+    border-radius: 25px;
+    border-left: 5px solid var(--coral);
+    padding: 35px;
+    margin-bottom: 25px;
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    align-items: center;
+    gap: 30px;
 }
 
-/* COMPETITION PAGE */
-
-function competitionPage() {
-    return `
-        ${pageHero(
-            "Competition & Portfolio",
-            "Engineering, creativity and teamwork on the water."
-        )}
-
-        <section class="section">
-            <div class="container split-layout">
-                <div>
-                    <h2 class="underline">
-                        The Canadian National Concrete Canoe Competition
-                    </h2>
-                    <p>
-                        The competition brings university teams
-                        together to demonstrate their technical
-                        knowledge, creativity, canoe designs
-                        and paddling abilities.
-                    </p>
-                    <p>
-                        It is an opportunity to showcase our work
-                        and connect with other student engineers.
-                    </p>
-                </div>
-
-                ${photo(
-                    "last year comp race.png",
-                    "Concrete canoe competition",
-                    "organic-photo"
-                )}
-            </div>
-        </section>
-
-        ${competitionSection()}
-
-        <section class="section">
-            <div class="container center">
-                <h2 class="underline">Our Past Canoes</h2>
-                <p>
-                    More photos and details from previous
-                    competition seasons will be added here.
-                </p>
-            </div>
-        </section>
-    `;
+.subteam-detail:nth-child(even) {
+    border-color: #8dc4d4;
 }
 
-/* SPONSORS PAGE */
-
-function sponsorsPage() {
-    return `
-        ${pageHero(
-            "Our Sponsors",
-            "Supporting the next generation of engineers, innovators and problem solvers."
-        )}
-
-        <section class="section">
-            <div class="container split-layout">
-                <div>
-                    <h2 class="underline">Make an Impact</h2>
-                    <p>
-                        McGill Concrete Canoe relies on the
-                        generosity and support of industry
-                        partners to bring our engineering
-                        projects to life.
-                    </p>
-                    <p>
-                        Your support helps provide materials,
-                        equipment, resources and opportunities
-                        for students to gain hands-on experience.
-                    </p>
-
-                    ${button(
-                        "Become a Sponsor →",
-                        "#become-a-sponsor"
-                    )}
-                </div>
-
-                ${photo(
-                    "captains-wide.png",
-                    "McGill Concrete Canoe team",
-                    "organic-photo"
-                )}
-            </div>
-        </section>
-
-        <section class="section"
-            id="become-a-sponsor"
-            style="background:var(--blue)">
-
-            <div class="container">
-                <div class="section-heading center">
-                    <h2 class="underline">Why Sponsor Us?</h2>
-                    <p>
-                        Help students transform engineering
-                        knowledge into real-world experience.
-                    </p>
-                </div>
-
-                <div class="card-grid">
-                    <article class="info-card">
-                        <h3>Support Innovation</h3>
-                        <p>
-                            Help fund concrete research,
-                            material testing, canoe design
-                            and manufacturing.
-                        </p>
-                    </article>
-
-                    <article class="info-card">
-                        <h3>Invest in Students</h3>
-                        <p>
-                            Support the development of future
-                            engineers through practical,
-                            multidisciplinary experience.
-                        </p>
-                    </article>
-
-                    <article class="info-card">
-                        <h3>Build Connections</h3>
-                        <p>
-                            Connect your organization with
-                            motivated students and explore
-                            partnership opportunities.
-                        </p>
-                    </article>
-                </div>
-
-                <div class="center" style="margin-top:40px">
-                    <h3>Interested in Partnering With Us?</h3>
-                    <p>Reach out to discuss sponsorship opportunities.</p>
-                    <p><strong>${EMAIL}</strong></p>
-
-                    ${button(
-                        "Contact Our Team →",
-                        "contact.html?subject=Sponsorship%20Inquiry#message"
-                    )}
-                </div>
-            </div>
-        </section>
-
-        <section class="section center">
-            <div class="container">
-                <h2 class="underline">Thank You to Our Supporters</h2>
-                <p>
-                    We are grateful to everyone who
-                    contributes to the success of our team.
-                </p>
-            </div>
-        </section>
-
-        ${cta(
-            "Let's Build Something Together",
-            "Interested in sponsoring our team? Contact us to discuss partnership opportunities.",
-            "Contact Our Team →",
-            "contact.html?subject=Sponsorship%20Inquiry#message"
-        )}
-    `;
+.subteam-detail img {
+    width: 100%;
+    height: auto;
+    max-height: 340px;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 20px;
 }
 
-/* NEWSLETTER PAGE */
+.subteam-detail strong {
+    color: #ad4939;
+}
 
-function newsletterPage() {
-    return `
-        ${pageHero(
-            "Letters from the Canoe",
-            "The stories, people and engineering behind McGill Concrete Canoe.",
-            "The Latest From Our Team"
-        )}
+/* COMPETITION */
 
-        <section class="section">
-            <div class="container">
-                <div class="newsletter-box">
-                    <p class="eyebrow">Coming Soon</p>
-                    <h2 class="underline">Stay in the Loop</h2>
-                    <p>
-                        Our newsletter will share updates from
-                        our subteams, behind-the-scenes stories,
-                        competition highlights and milestones
-                        throughout the year.
-                    </p>
-                    <p>
-                        Our newsletter archive will be available
-                        here once the first issue is published.
-                    </p>
+.competition-section {
+    position: relative;
+    color: white;
+    background:
+        linear-gradient(
+            rgba(23,59,80,.85),
+            rgba(23,59,80,.88)
+        ),
+        url('assets/images/blue-waves.png.png')
+        center / cover;
+}
 
-                    ${button(
-                        "Follow Us on Instagram →",
-                        INSTAGRAM
-                    )}
-                </div>
-            </div>
-        </section>
+.competition-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin: 40px 0;
+}
 
-        <section class="section center">
-            <div class="container">
-                <h2 class="underline">Newsletter Archive</h2>
-                <p>No issues published yet. Check back soon!</p>
+.competition-gallery img {
+    width: 100%;
+    aspect-ratio: 1.4;
+    object-fit: cover;
+    border: 8px solid white;
+    box-shadow: 0 8px 20px #0002;
+    transform: rotate(-3deg);
+}
 
-                <!--
-                FUTURE NEWSLETTER EXAMPLE:
+.competition-gallery img:nth-child(even) {
+    transform: rotate(3deg);
+}
 
-                <article class="info-card">
-                    <h3>December 2026</h3>
-                    <a class="btn"
-                       href="assets/newsletters/december-2026.pdf"
-                       target="_blank">
-                       Read Newsletter
-                    </a>
-                </article>
-                -->
-            </div>
-        </section>
-    `;
+.competition-section .btn-outline {
+    border-color: white;
+    color: white;
+}
+
+/* CAPTAINS */
+
+.lead-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 270px));
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.captain-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.captain-card {
+    background: var(--paper);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 7px 25px #173b5009;
+    text-align: center;
+}
+
+.captain-card img {
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: contain;
+    background: var(--paper);
+    object-position: center 30%;
+}
+
+.captain-info {
+    padding: 18px 10px;
+    min-height: 110px;
+}
+
+.captain-info h3 {
+    font-family: var(--body);
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.captain-role {
+    color: #ad4939;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.captain-program {
+    font-size: 11px;
+    color: #526979;
+    margin: 0;
+}
+
+#captains .eyebrow {
+    font-size: 15px;
+}
+
+.team-group {
+    width: min(780px, 100%);
+    margin: 0 auto;
+    height: auto;
+    border: 8px solid var(--blue);
+    border-radius: 36px 65px 42px 60px;
+}
+
+/* INNER PAGE HEADERS */
+
+.page-hero {
+    text-align: center;
+    padding: 75px 5% 100px;
+    position: relative;
+    overflow: hidden;
+}
+
+.page-hero h1 {
+    font-size: clamp(55px, 6vw, 85px);
+}
+
+.page-hero p {
+    max-width: 750px;
+    margin: 15px auto;
+}
+
+.page-hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 55px;
+    background: url('assets/images/light-waves.png.png')
+        center / cover;
+    mask-image: linear-gradient(transparent, black);
+}
+
+/* GENERAL CARDS */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.info-card {
+    background: var(--paper);
+    padding: 35px 25px;
+    border-radius: 25px;
+    border-top: 4px solid #8dc4d4;
+    text-align: center;
+}
+
+.info-card:nth-child(2) {
+    border-color: var(--coral);
+}
+
+.info-card:nth-child(3) {
+    border-color: #e9b64c;
+}
+
+.newsletter-box {
+    max-width: 800px;
+    margin: auto;
+    background: var(--paper);
+    padding: 60px 30px;
+    border-radius: 30px;
+    text-align: center;
 }
 
 /* CONTACT PAGE */
 
-function contactPage() {
-    const mapEmbed =
-        "https://maps.google.com/maps?q=" +
-        encodeURIComponent(MAP_QUERY) +
-        "&t=&z=17&ie=UTF8&iwloc=&output=embed";
-
-    const mapLink =
-        "https://www.google.com/maps/search/?api=1&query=" +
-        encodeURIComponent(MAP_QUERY);
-
-    return `
-        ${pageHero(
-            "Contact Us",
-            "We'd love to hear from you."
-        )}
-
-        <section class="section">
-            <div class="container contact-layout">
-                <div class="contact-details">
-                    <h2 class="underline">Let's Get in Touch</h2>
-                    <p>
-                        Whether you're interested in joining
-                        our team, becoming a sponsor or
-                        learning more about our projects,
-                        feel free to reach out.
-                    </p>
-
-                    <h3>Email Us</h3>
-                    <p>
-                        <a href="contact.html#message">
-                            ${EMAIL}
-                        </a>
-                    </p>
-
-                    ${button("Send an Email →", "#message")}
-
-                    <h3 style="margin-top:30px">Instagram</h3>
-                    <p>
-                        <a href="${INSTAGRAM}"
-                            target="_blank"
-                            rel="noopener noreferrer">
-                            @mcgillconcretecanoe
-                        </a>
-                    </p>
-
-                    <div class="land-acknowledgment">
-                        <h3>Land Acknowledgment</h3>
-                        <p>
-                            We would like to acknowledge that
-                            McGill University is located on
-                            unceded Indigenous lands.
-                            The Kanien’kehá:ka Nation is
-                            recognized as the custodians of
-                            the lands and waters on which we
-                            gather for our activities.
-                        </p>
-                        <p>
-                            Tiohtià:ke/Montréal is historically
-                            known as a gathering place for
-                            many First Nations. Today, it is
-                            home to a diverse population of
-                            Indigenous and other peoples.
-                        </p>
-                        <p>
-                            We respect the continued connections
-                            with the past, present and future
-                            in our ongoing relationships with
-                            Indigenous and other peoples within
-                            the Montreal community.
-                        </p>
-                    </div>
-                </div>
-
-                <form class="contact-form"
-                    id="message"
-                    action="https://formsubmit.co/${EMAIL}"
-                    method="POST">
-
-                    <h2>Send Us a Message</h2>
-
-                    <input type="hidden" name="_next" value="https://mcgillconcretecanoe.github.io/mcgill-concrete-canoe/thanks.html">
-                    <input type="hidden"
-                        name="_template"
-                        value="table">
-
-                    <input type="text"
-                        name="_honey"
-                        style="display:none"
-                        tabindex="-1"
-                        autocomplete="off">
-
-                    <label for="name">Your Name</label>
-                    <input id="name"
-                        name="name"
-                        type="text"
-                        autocomplete="name"
-                        placeholder="Your name"
-                        required>
-
-                    <label for="email">Your Email</label>
-                    <input id="email"
-                        name="email"
-                        type="email"
-                        autocomplete="email"
-                        placeholder="Your email address"
-                        required>
-
-                    <label for="subject">Subject</label>
-                    <input id="subject"
-                        name="_subject"
-                        type="text"
-                        placeholder="What is your message about?"
-                        required>
-
-                    <label for="message-text">Message</label>
-                    <textarea id="message-text"
-                        name="message"
-                        placeholder="Write your message here..."
-                        required></textarea>
-
-                    <button class="btn" type="submit">Send Message →</button>
-                    <p class="form-note">If the form is unavailable, <a href="mailto:${EMAIL}">email us directly</a>.</p>
-                </form>
-            </div>
-        </section>
-
-        <section class="section" id="location">
-            <div class="container center">
-                <h2 class="underline">Where to Find Us</h2>
-
-                <p>
-                    McConnell Engineering Building<br>
-                    McGill University<br>
-                    Montréal, Québec, Canada
-                </p>
-
-                <iframe class="map-frame"
-                    title="McConnell Engineering Building Google Map"
-                    src="${mapEmbed}"
-                    loading="lazy"
-                    allowfullscreen
-                    referrerpolicy="no-referrer-when-downgrade">
-                </iframe>
-
-                <div style="margin-top:25px">
-                    <a class="btn btn-outline"
-                        href="${mapLink}"
-                        target="_blank"
-                        rel="noopener noreferrer">
-                        Open in Google Maps →
-                    </a>
-                </div>
-            </div>
-        </section>
-    `;
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 55px;
+    align-items: start;
 }
 
-/* JOIN PAGE */
-
-function joinPage() {
-    return `
-        ${pageHero(
-            "Join Our Team",
-            "Build something extraordinary."
-        )}
-
-        <section class="section">
-            <div class="container split-layout">
-                <div>
-                    <h2 class="underline">Make Your Mark</h2>
-                    <p>
-                        Interested in engineering, design,
-                        construction, business, communications
-                        or paddling?
-                    </p>
-                    <p>
-                        McGill Concrete Canoe offers opportunities
-                        to develop practical skills, meet new people
-                        and contribute to a multidisciplinary
-                        engineering project.
-                    </p>
-
-                    ${button(
-                        "Contact Us About Joining →",
-                        "contact.html?subject=Joining%20the%20Team#message"
-                    )}
-                </div>
-
-                ${photo(
-                    "captains-wide.png",
-                    "McGill Concrete Canoe team",
-                    "organic-photo"
-                )}
-            </div>
-        </section>
-
-        ${subteamCards()}
-
-        ${cta(
-            "Ready to Get Involved?",
-            "Reach out to learn more about recruitment and joining the team.",
-            "Get in Touch →",
-            "contact.html?subject=Joining%20the%20Team#message"
-        )}
-    `;
+.contact-details a {
+    overflow-wrap: anywhere;
+    font-weight: 600;
 }
 
-/* LOAD THE CORRECT PAGE */
+.contact-details a:hover {
+    text-decoration: underline;
+}
 
-const pages = {
-    "index.html": homePage,
-    "about.html": aboutPage,
-    "team.html": teamPage,
-    "canoe.html": canoePage,
-    "competition.html": competitionPage,
-    "sponsors.html": sponsorsPage,
-    "newsletter.html": newsletterPage,
-    "contact.html": contactPage,
-    "join.html": joinPage
-};
+.contact-form {
+    background: var(--paper);
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0 8px 30px #173b500a;
+}
 
-const renderPage = currentPage === "thanks.html" ? () => pageHero("Thank You!", "Your message has been submitted. We look forward to hearing from you.") + `<section class="section center">${button("Return Home →", "index.html")}</section>` : (pages[currentPage] || homePage);
+.contact-form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
 
-document.getElementById("app").innerHTML =
-    header() +
-    `<main>${renderPage()}</main>` +
-    footer();
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #b9cbd2;
+    background: white;
+    color: var(--navy);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    outline-color: #8dc4d4;
+}
 
-/* MOBILE NAVIGATION */
+.contact-form textarea {
+    min-height: 160px;
+    resize: vertical;
+}
 
-const menuButton = document.querySelector(".menu-toggle");
-const navLinks = document.querySelector(".nav-links");
+.land-acknowledgment {
+    background: var(--blue);
+    padding: 35px;
+    border-radius: 25px;
+    margin-top: 30px;
+}
 
-menuButton.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("open");
+.land-acknowledgment p {
+    font-size: 13px;
+}
 
-    menuButton.setAttribute(
-        "aria-expanded",
-        String(isOpen)
+.map-frame {
+    width: 100%;
+    height: 420px;
+    border: 0;
+    border-radius: 25px;
+}
+
+.form-note {
+    font-size: 13px;
+    margin: 16px 0 0;
+}
+
+.form-note a {
+    text-decoration: underline;
+}
+
+/* CALL TO ACTION */
+
+.cta-section {
+    text-align: center;
+    position: relative;
+    background: var(--blue);
+    padding: 70px 5% 110px;
+    overflow: hidden;
+}
+
+.cta-section p {
+    max-width: 650px;
+    margin: 0 auto 25px;
+}
+
+/* GET IN TOUCH */
+
+.footer-contact {
+    position: relative;
+    background: var(--blue);
+    padding: 55px 0;
+    overflow: hidden;
+}
+
+.footer-contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.footer-contact-details {
+    display: grid;
+    gap: 12px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.footer-contact-details a:hover {
+    text-decoration: underline;
+}
+
+.footer-email {
+    margin-top: 18px;
+    overflow-wrap: anywhere;
+}
+
+/* NAVY FOOTER */
+
+.site-footer {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--navy);
+    color: white;
+    padding: 55px 0 125px;
+}
+
+.site-footer > .container {
+    position: relative;
+    z-index: 3;
+    width: min(1450px, 92%);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr .8fr .9fr 1.3fr;
+    gap: 25px;
+    width: 74%;
+}
+
+.footer-grid > div {
+    min-width: 0;
+}
+
+.footer-grid h3 {
+    font-size: 27px;
+    color: white;
+}
+
+.footer-grid p,
+.footer-grid a {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.footer-grid a {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.footer-grid a:hover {
+    color: var(--pink);
+}
+
+.copyright {
+    text-align: center;
+    font-size: 11px;
+    border-top: 1px solid #ffffff30;
+    margin-top: 35px;
+    padding-top: 20px;
+    width: 74%;
+}
+
+/* MCGILL ILLUSTRATION IN FOOTER */
+
+.footer-landscape {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.footer-landscape .campus-art {
+    position: absolute;
+    right: 0;
+    bottom: 55px;
+    width: clamp(220px, 27vw, 440px);
+    max-width: none;
+    height: auto;
+    margin: 0;
+    mix-blend-mode: normal;
+    mask-image: none;
+    filter: none;
+}
+
+/* WAVES AT VERY BOTTOM */
+
+.footer-landscape::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 110px;
+    background:
+        url('assets/images/blue-waves.png.png')
+        center 85% / 100% auto no-repeat;
+    mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        black 35%
     );
-});
+}
 
-navLinks.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
-    });
-});
+/* TABLETS AND SMALL DESKTOPS */
 
-/* AUTOMATIC CONTACT SUBJECT */
+@media (max-width: 1250px) {
 
-const subjectField = document.getElementById("subject");
+    .brand span {
+        display: none;
+    }
 
-if (subjectField) {
-    const params = new URLSearchParams(location.search);
+    .nav-links {
+        gap: 14px;
+    }
 
-    if (params.has("subject")) {
-        subjectField.value = params.get("subject");
+    .nav-links a {
+        font-size: 19px;
+    }
+
+    .footer-grid {
+        gap: 18px;
+    }
+
+    .footer-grid h3 {
+        font-size: 25px;
     }
 }
 
-/* IMAGE FILENAME FALLBACK */
+@media (max-width: 1000px) {
 
-document.querySelectorAll("img").forEach(img => {
-    const original = img.getAttribute("src");
-
-    if (!original) return;
-
-    const candidates = [original];
-
-    if (!/\.(png|jpg|jpeg|webp)$/i.test(original)) {
-        candidates.push(original + ".png");
-        candidates.push(original + ".jpg");
-        candidates.push(original + ".jpeg");
+    .brand span {
+        display: block;
     }
 
-    if (original.includes("Amber%20Ngyuen")) {
-        const corrected = original.replace("Ngyuen", "Nguyen");
-
-        candidates.push(corrected);
-        candidates.push(corrected + ".png");
-        candidates.push(corrected + ".jpg");
-        candidates.push(asset("12.png"));
+    .menu-toggle {
+        display: block;
     }
 
-    let attempt = 0;
-
-    function retryImage() {
-        attempt++;
-
-        if (attempt < candidates.length) {
-            img.src = candidates[attempt];
-        }
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--cream);
+        padding: 25px;
+        flex-direction: column;
+        box-shadow: 0 12px 20px #173b5015;
     }
 
-    img.addEventListener("error", retryImage);
-
-    if (img.complete && img.naturalWidth === 0) {
-        retryImage();
+    .nav-links.open {
+        display: flex;
     }
-});
 
-/* SECTION LINKS */
+    .nav-links a {
+        font-size: 24px;
+    }
 
-if (location.hash) {
-    requestAnimationFrame(() => {
-        const target = document.getElementById(
-            decodeURIComponent(location.hash.slice(1))
-        );
+    .about-layout {
+        grid-template-columns: 1fr 1fr;
+    }
 
-        if (target) {
-            target.scrollIntoView();
-        }
-    });
+    .campus-art {
+        grid-column: 2;
+        max-width: 300px;
+        margin: auto;
+    }
+
+    .subteam-grid,
+    .captain-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .process-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .process-photo {
+        max-width: min(420px, 100%);
+        justify-self: center;
+    }
+
+    .hero-content {
+        width: 55%;
+    }
+
+    .hero-photo {
+        left: 30%;
+        width: 70%;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        gap: 30px;
+    }
+
+    .copyright {
+        width: 100%;
+    }
+
+    .site-footer {
+        padding: 45px 0 310px;
+    }
+
+    .footer-landscape .campus-art {
+        width: 300px;
+        max-width: 65%;
+        bottom: 40px;
+    }
+
+    .footer-landscape::after {
+        height: 90px;
+        background-size: cover;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    .section {
+        padding: 50px 0;
+    }
+
+    .container {
+        width: 90%;
+    }
+
+    .nav-container {
+        min-height: 72px;
+        gap: 8px;
+    }
+
+    .brand {
+        min-width: 0;
+    }
+
+    .brand img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .brand span {
+        font-size: 19px;
+    }
+
+    .hero {
+        display: block;
+        min-height: 0;
+        padding: 0 0 110px;
+        background: var(--cream);
+    }
+
+    .hero-photo {
+        position: relative;
+        left: 0;
+        width: 100%;
+        height: auto;
+        max-height: 360px;
+        object-fit: contain;
+        object-position: center;
+        background: var(--blue);
+        z-index: 0;
+    }
+
+    .hero::before {
+        display: none;
+    }
+
+    .hero-content {
+        width: 90%;
+        max-width: none;
+        margin: -15px auto 0;
+        padding: 25px 12px;
+        background: var(--cream);
+        border-radius: 35px 35px 0 0;
+        text-align: center;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(45px, 11vw, 68px);
+    }
+
+    .hero-content .hero-description {
+        font-size: 16px;
+        margin: 20px auto;
+    }
+
+    .hero-waves {
+        height: 105px;
+    }
+
+    .eyebrow {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .about-layout,
+    .split-layout,
+    .contact-layout,
+    .card-grid,
+    .process-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .campus-art {
+        grid-column: auto;
+        max-width: 260px;
+    }
+
+    .process-steps {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .process-step {
+        padding: 18px;
+        display: grid;
+        grid-template-columns: 80px 1fr;
+        column-gap: 15px;
+        text-align: left;
+        align-items: center;
+    }
+
+    .process-icon {
+        grid-row: span 2;
+        width: 78px;
+        height: 78px;
+        margin: 0;
+    }
+
+    .process-icon img {
+        width: 60px;
+        height: 60px;
+    }
+
+    .process-step h3 {
+        margin: 0;
+        font-size: 30px;
+    }
+
+    .process-step p {
+        margin: 0;
+        font-size: 14px;
+    }
+
+    .process-photo {
+        max-height: 440px;
+        max-width: 90%;
+    }
+
+    .subteam-grid,
+    .captain-grid,
+    .lead-grid,
+    .competition-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .subteam-card {
+        padding: 22px 12px;
+    }
+
+    .subteam-card h3 {
+        font-size: 24px;
+    }
+
+    .subteam-card p {
+        font-size: 12px;
+        min-height: 75px;
+    }
+
+    .subteam-detail {
+        grid-template-columns: 1fr;
+        padding: 25px;
+    }
+
+    .subteam-detail > img {
+        max-height: 360px;
+    }
+
+    .captain-info {
+        min-height: 120px;
+    }
+
+    .captain-info h3 {
+        font-size: 12px;
+    }
+
+    .captain-role {
+        font-size: 11px;
+    }
+
+    .captain-program {
+        font-size: 10px;
+    }
+
+    .page-hero {
+        padding: 50px 5% 85px;
+    }
+
+    .contact-form {
+        padding: 22px;
+    }
+
+    .map-frame {
+        height: 330px;
+    }
+
+    .doodle,
+    .doodle svg {
+        width: 30px;
+        height: 30px;
+    }
+
+    .footer-contact {
+        padding: 35px 0;
+    }
+
+    .footer-contact-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .site-footer {
+        padding: 40px 0 260px;
+    }
+
+    .site-footer > .container {
+        width: 90%;
+    }
+
+    .footer-grid {
+        width: 100%;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+
+    .footer-grid > div:first-child,
+    .footer-grid > div:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .footer-grid h3 {
+        font-size: 27px;
+    }
+
+    .footer-grid p,
+    .footer-grid a {
+        font-size: 13px;
+    }
+
+    .copyright {
+        width: 100%;
+        margin-top: 25px;
+        font-size: 11px;
+    }
+
+    .footer-landscape .campus-art {
+        width: 260px;
+        max-width: 75%;
+        right: 0;
+        bottom: 30px;
+    }
+
+    .footer-landscape::after {
+        height: 70px;
+        background-size: cover;
+    }
 }
